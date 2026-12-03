@@ -1,0 +1,36 @@
+@import url("https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;600;700;800&display=swap");
+
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #ff5b19;
+  --color-primary-hover: #e64a0d;
+
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-border: #cbd3dd;
+
+  --color-heading: #17181d;
+  --color-muted: #5d5e63;
+
+  --color-success: #16a34a;
+  --color-warning: #ff5b19;
+  --color-danger: #a63210;
+  --color-info: #155dfb;
+
+  --font-sans: "Tajawal", sans-serif;
+}
+
+@layer base {
+  body {
+    @apply m-0 bg-background font-sans text-heading;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed opacity-50;
+  }
+}
