@@ -1,9 +1,25 @@
-const Settings = () => {
-  return (
-    <h1 className="text-2xl font-bold">
-      الإعدادات
-    </h1>
-  );
-};
+import { useState } from "react";
+import Modal from "../../components/common/Modal";
+import { useGymStore } from "../../store/GymStore";
+import type { GymPackage } from "../../store/GymStore";
 
-export default Settings;
+export default function Settings() {
+  const { packages, updatePackage } = useGymStore();
+  const [club, setClub] = useState(() => { try { return JSON.parse(localStorage.getItem("gym-club-settings-v1") || "null") || { name: "نادي بالس الرياضي", email: "name@example.com", phone: "0945555555", address: "المدينة، الشارع", timezone: "دمشق / شارع بغداد", currency: "USD", reminders: true }; } catch { return { name: "نادي بالس الرياضي", email: "name@example.com", phone: "0945555555", address: "المدينة، الشارع", timezone: "دمشق / شارع بغداد", currency: "USD", reminders: true }; } });
+  const [clubEditing, setClubEditing] = useState(false);
+  const [editing, setEditing] = useState<GymPackage | null>(null);
+  const [message, setMessage] = useState("");
+  const [error, setError] = useState("");
+  function save() {
+    if (!editing) return;
+    if (!editing.name.trim() || editing.durationMonths < 1 || editing.price < 0 || !Number.isFinite(editing.price)) { setError("يرجى إدخال اسم ومدة وسعر صالحين."); return; }
+    updatePackage({ ...editing, name: editing.name.trim() }); setEditing(null); setMessage("تم تعديل الباقة بنجاح"); setError("");
+  }
+  return <div className="space-y-6"><div className="flex min-h-[76px] flex-wrap items-center justify-between gap-4"><div><h1 className="text-[28px] font-medium leading-[44px]">الإعدادات</h1><p className="text-sm leading-6 text-muted">إدارة بيانات النادي والباقات وتنبيهات التجديد</p></div><div className="flex gap-3"><button onClick={() => setClubEditing(true)} className="h-10 rounded-md bg-primary px-4 text-sm text-white">تعديل البيانات</button><button onClick={() => { localStorage.setItem("gym-club-settings-v1", JSON.stringify(club)); setClubEditing(false); setMessage("تم حفظ التغييرات"); }} className="h-10 rounded-md border border-border px-4 text-sm">حفظ التغييرات</button></div></div>
+    {message && <p role="status" className="rounded-md border border-green-200 bg-green-50 p-4 text-success">{message}</p>}
+    <section className="rounded-lg border border-border bg-white p-6 xl:min-h-[302px] xl:p-8"><h2 className="mb-6 text-lg font-medium leading-7">بيانات النادي</h2><div className="grid gap-6 sm:grid-cols-2">{([["name", "اسم النادي"], ["email", "البريد الإلكتروني"], ["phone", "رقم الهاتف"], ["address", "العنوان"]] as const).map(([key, label]) => <label key={key} className="text-[13px] leading-5">{label}<input disabled={!clubEditing} className="mt-2 h-10 w-full rounded-md border border-border-strong bg-gray-50 px-3 text-sm disabled:text-muted" value={club[key]} onChange={(e) => setClub({ ...club, [key]: e.target.value })} /></label>)}</div></section>
+    <section className="rounded-lg border border-border bg-white p-6 xl:min-h-[482px] xl:px-8 xl:py-10"><h2 className="mb-5 text-xl font-medium leading-7">باقات الاشتراك</h2><div className="grid gap-6 md:grid-cols-3">{packages.map((item) => <article key={item.id} className="flex min-h-[330px] flex-col items-end gap-5 rounded-lg border border-border bg-white p-6 text-right shadow-[0_6px_16px_rgba(21,21,26,0.12)]"><h3 className="text-base font-medium">{item.name}</h3><p className="text-[28px] font-medium leading-10 text-heading">{item.price.toLocaleString("ar-SY")}</p><p className="text-sm text-muted">اشتراك لمدة {item.durationMonths} شهر</p><button onClick={() => { setEditing({ ...item }); setError(""); }} className="mt-auto h-10 rounded-md border border-border-strong px-4 text-sm text-heading">تعديل الباقة</button></article>)}</div></section>
+    <section className="rounded-lg border border-border bg-white p-6 xl:min-h-[222px] xl:p-8"><h2 className="mb-5 text-lg font-medium leading-7">الإعدادات العامة</h2><div className="grid gap-6 sm:grid-cols-2"><label className="text-[13px] leading-5">المنطقة الزمنية<select className="mt-2 h-10 w-full rounded-md border border-border-strong bg-gray-50 px-3 text-sm" value={club.timezone} onChange={(e) => setClub({ ...club, timezone: e.target.value })}><option>دمشق / شارع بغداد</option><option>Asia/Damascus</option></select></label><label className="text-[13px] leading-5">العملة<select className="mt-2 h-10 w-full rounded-md border border-border-strong bg-gray-50 px-3 text-sm" value={club.currency} onChange={(e) => setClub({ ...club, currency: e.target.value })}><option value="USD">دولار أمريكي — USD</option><option value="SYP">ليرة سورية — SYP</option></select></label></div><label className="mt-5 flex items-center gap-3 text-sm"><input type="checkbox" className="accent-primary" checked={club.reminders} onChange={(e) => setClub({ ...club, reminders: e.target.checked })} />تذكيرات البريد للاشتراكات القريبة من الانتهاء</label></section>
+    <Modal isOpen={Boolean(editing)} onClose={() => setEditing(null)} title="تعديل باقة">{editing && <div className="space-y-4"><label className="block text-sm">اسم الباقة<input className="mt-2 w-full rounded-md border border-border p-3" value={editing.name} onChange={(e) => setEditing({ ...editing, name: e.target.value })} /></label><label className="block text-sm">المدة بالأشهر<input type="number" min="1" className="mt-2 w-full rounded-md border border-border p-3" value={editing.durationMonths} onChange={(e) => setEditing({ ...editing, durationMonths: Number(e.target.value) })} /></label><label className="block text-sm">السعر<input type="number" min="0" className="mt-2 w-full rounded-md border border-border p-3" value={editing.price} onChange={(e) => setEditing({ ...editing, price: Number(e.target.value) })} /></label>{error && <p role="alert" className="text-danger">{error}</p>}<div className="flex gap-3"><button onClick={save} className="rounded-md bg-primary px-5 py-3 text-white">حفظ التعديلات</button><button onClick={() => setEditing(null)} className="rounded-md border border-border px-5 py-3">إلغاء</button></div></div>}</Modal>
+  </div>;
+}

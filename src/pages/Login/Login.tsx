@@ -26,17 +26,16 @@ const Login = () => {
                    px-6 py-12
                    sm:px-12
                    lg:justify-start lg:px-0
-                   lg:pt-[16vh]"
+                   lg:pt-[170px]"
       >
-        <div className="w-full max-w-[440px] lg:w-[66%]">
+        <div className="w-full max-w-[440px] lg:relative lg:left-[26px] lg:w-[66%]">
 
           {/* Welcome Header */}
           <div className="text-center">
 
             <h1
-              className="text-3xl font-extrabold
-                         leading-tight text-heading
-                         sm:text-4xl xl:text-[44px]"
+              className="text-3xl font-normal leading-[56px]
+                         text-heading sm:text-4xl xl:text-[48px]"
             >
               لنبدأ{" "}
 
@@ -46,21 +45,21 @@ const Login = () => {
             </h1>
 
             <p
-              className="mt-4 text-sm font-medium
+              className="mt-5 text-sm font-medium
                          leading-6 text-heading
                          xl:text-base"
             >
               اكتشف أفضل منصة لإدارة النادي الخاص بك.
             </p>
 
-            <p className="mt-3 text-sm text-muted">
+            <p className="mt-5 text-sm leading-6 text-muted">
               يرجى إدخال معلوماتك!
             </p>
 
           </div>
 
           {/* Login Form */}
-          <div className="mt-12 lg:mt-20">
+          <div className="mt-12 lg:mt-[116px]">
             <LoginForm onSubmit={handleLogin} />
           </div>
 

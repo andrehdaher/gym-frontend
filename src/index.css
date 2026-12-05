@@ -3,22 +3,34 @@
 @import "tailwindcss";
 
 @theme {
-  --color-primary: #ff5b19;
+  --color-primary: #ff621f;
   --color-primary-hover: #e64a0d;
 
   --color-background: #ffffff;
   --color-surface: #ffffff;
-  --color-border: #cbd3dd;
+  --color-border: #8c98a875;
+  --color-border-strong: #8c98a8;
+  --color-surface-subtle: #f4f1ec;
 
-  --color-heading: #17181d;
-  --color-muted: #5d5e63;
+  --color-heading: #15151a;
+  --color-muted: #15151ab8;
+  --color-tertiary: #7b857d;
 
   --color-success: #16a34a;
   --color-warning: #ff5b19;
-  --color-danger: #a63210;
+  --color-danger: #a53712;
   --color-info: #155dfb;
 
   --font-sans: "Tajawal", sans-serif;
+}
+
+:root {
+  --layout-topbar-height: 72px;
+  --layout-sidebar-width: 232px;
+  --layout-content-padding: 32px;
+  --control-height: 44px;
+  --radius-control: 6px;
+  --radius-card: 8px;
 }
 
 @layer base {

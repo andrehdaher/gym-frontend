@@ -11,7 +11,7 @@ export const navigationItems = [
     icon: LayoutDashboard,
   },
   {
-    title: "المتدربون والاشتراكات",
+    title: "المتدربين و الاشتراكات",
     path: "/trainees",
     icon: Users,
   },

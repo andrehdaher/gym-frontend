@@ -4,7 +4,7 @@ const LoginBanner = () => {
   return (
     <div
       className="relative hidden min-h-dvh
-                 overflow-hidden lg:block"
+                 overflow-hidden rounded-bl-[30px] rounded-tr-[30px] lg:block"
     >
       <img
         src={loginBanner}

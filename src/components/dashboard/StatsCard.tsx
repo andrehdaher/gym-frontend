@@ -20,33 +20,32 @@ const StatsCard = ({
 }: StatsCardData) => {
   return (
     <article
-      className="flex min-h-[194px] flex-col justify-between
-                 gap-3 rounded-lg border border-border
-                 bg-white p-6 shadow-md
-                 transition-shadow hover:shadow-md"
+      className="flex min-h-[164px] flex-col items-start justify-between
+                 gap-3 rounded-[var(--radius-card)] border border-border
+                 bg-white p-6 text-right shadow-[0_4px_4px_rgba(21,21,26,0.12)]"
     >
       {/* Card Title */}
       <div className="flex items-center gap-2">
         <div
-          className={`flex h-[42px] w-[42px] shrink-0 items-center
+          className={`flex h-9 w-9 shrink-0 items-center
                       justify-center rounded-lg text-white
                       ${colorStyles[color]}`}
         >
-          <Icon size={23} aria-hidden="true" />
+          <Icon size={20} aria-hidden="true" />
         </div>
 
-        <h3 className="text-lg font-medium text-heading">
+        <h3 className="text-base font-medium leading-5 text-heading">
           {title}
         </h3>
       </div>
 
       {/* Card Value */}
-      <p className="text-[38px] font-bold leading-none text-heading">
+      <p className="text-[32px] font-medium leading-10 text-heading">
         {value}
       </p>
 
       {/* Card Description */}
-      <p className="text-base font-semibold text-muted">
+      <p className="text-xs leading-4 text-muted">
         {description}
       </p>
     </article>

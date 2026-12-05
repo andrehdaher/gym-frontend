@@ -39,7 +39,7 @@ const DashboardFilters = ({
     >
       <div
         className="grid grid-cols-2 gap-3
-                   lg:flex lg:items-center lg:gap-[15px]"
+                   lg:flex lg:items-center lg:gap-3"
       >
         {/* Search */}
         <SearchInput
@@ -59,7 +59,7 @@ const DashboardFilters = ({
             onFilterChange("status", value)
           }
           ariaLabel="حالة الاشتراك"
-          className="w-full lg:w-[236px]"
+          className="w-full lg:w-[200px]"
         />
 
         {/* Package Filter */}
@@ -70,7 +70,7 @@ const DashboardFilters = ({
             onFilterChange("package", value)
           }
           ariaLabel="نوع الباقة"
-          className="w-full lg:w-[236px]"
+          className="w-full lg:w-[200px]"
         />
       </div>
 

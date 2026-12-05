@@ -68,7 +68,7 @@ function Select<T extends string>({
       (option) => option === document.activeElement
     );
 
-    let nextIndex = currentIndex;
+    let nextIndex: number;
 
     if (event.key === "ArrowDown") {
       nextIndex = (currentIndex + 1) % options.length;
@@ -114,10 +114,10 @@ function Select<T extends string>({
             setIsOpen(true);
           }
         }}
-        className="flex h-[52px] w-full items-center
+        className="flex h-[var(--control-height)] w-full items-center
                    justify-between rounded-md border
-                   border-border bg-white px-4
-                   text-lg font-semibold text-muted
+                   border-border-strong bg-white px-3
+                   text-sm leading-5 text-muted
                    outline-none transition-colors
                    hover:border-gray-400
                    focus-visible:border-primary
@@ -126,7 +126,7 @@ function Select<T extends string>({
         <span>{selectedOption?.label}</span>
 
         <ChevronDown
-          size={20}
+          size={16}
           aria-hidden="true"
           className="text-[#858E88]"
         />

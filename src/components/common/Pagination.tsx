@@ -33,17 +33,17 @@ const Pagination = ({
   );
 
   const buttonClass =
-    "h-12 rounded-md border border-border px-4 " +
-    "text-base transition-colors hover:bg-gray-100 " +
+    "h-10 rounded-md border border-border px-4 " +
+    "text-sm transition-colors hover:bg-gray-100 " +
     "disabled:opacity-40 disabled:cursor-not-allowed";
 
   return (
     <footer
-      className="flex flex-col gap-4
-                 px-7 py-4 sm:flex-row
+      className="flex min-h-[76px] flex-col gap-4
+                 px-6 py-4 sm:flex-row
                  sm:items-center sm:justify-between"
     >
-      <p className="text-base font-semibold text-muted">
+      <p className="text-xs text-muted">
         عرض {firstItem} - {lastItem} من أصل{" "}
         {totalItems} متدرب
       </p>
@@ -69,8 +69,8 @@ const Pagination = ({
             aria-current={
               page === pageNumber ? "page" : undefined
             }
-            className={`h-12 min-w-12 rounded-md px-2
-                        text-base font-medium transition-colors
+            className={`h-10 min-w-10 rounded-md px-2
+                        text-sm font-medium transition-colors
                         ${
                           page === pageNumber
                             ? "bg-primary text-white"

@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 
 import {
   Ellipsis,
@@ -69,21 +70,21 @@ const TraineesTable = ({
 
   return (
     <section
-      aria-label="المتدربون والاشتراكات"
+      aria-label="المتدربين و الاشتراكات"
       aria-busy={isLoading}
       className="min-w-0 overflow-hidden rounded-lg
                  border border-border bg-white"
     >
       {/* Table Header */}
       <div
-        className="flex h-[76px] items-center justify-between
-                   gap-3 border-b border-border px-7"
+        className="flex h-16 items-center justify-between
+                   gap-3 border-b border-border px-6"
       >
-        <h2 className="text-[22px] font-bold text-heading">
-          المتدربون والاشتراكات
+        <h2 className="text-lg font-medium leading-7 text-heading">
+          المتدربين و الاشتراكات
         </h2>
 
-        <span className="text-sm font-semibold text-muted">
+        <span className="text-xs leading-4 text-muted">
           {totalItems} متدرب
         </span>
       </div>
@@ -163,11 +164,11 @@ const TraineesTable = ({
           <div className="overflow-x-auto">
             <table
               className="w-full min-w-[1000px]
-                         border-collapse text-right text-base"
+                         border-collapse text-right text-sm"
             >
               <thead
-                className="h-[76px] border-b border-border
-                           bg-[#F3F0EB] text-sm text-muted"
+                className="h-16 border-b border-border
+                           bg-surface-subtle text-xs text-muted"
               >
                 <tr>
                   <th scope="col" className="w-12 px-4 py-4">
@@ -209,7 +210,7 @@ const TraineesTable = ({
                 </tr>
               </thead>
 
-              <tbody className="text-base">
+              <tbody className="text-sm">
                 {trainees.map((trainee) => {
                   const isSelected =
                     selectedIds.includes(trainee.id);
@@ -217,7 +218,7 @@ const TraineesTable = ({
                   return (
                     <tr
                       key={trainee.id}
-                      className={`h-[76px] transition-colors ${
+                      className={`h-16 transition-colors ${
                         isSelected
                           ? "bg-orange-50"
                           : "hover:bg-gray-50"
@@ -243,7 +244,7 @@ const TraineesTable = ({
                                      gap-3 whitespace-nowrap"
                         >
                           <div
-                            className="flex h-10 w-10 shrink-0
+                            className="flex h-8 w-8 shrink-0
                                        items-center justify-center
                                        rounded-full bg-primary
                                        text-sm text-white"
@@ -251,9 +252,7 @@ const TraineesTable = ({
                             {getInitials(trainee.name)}
                           </div>
 
-                          <span className="font-bold text-heading">
-                            {trainee.name}
-                          </span>
+                          <Link to={`/trainees/${trainee.id}`} className="font-bold text-heading hover:text-primary">{trainee.name}</Link>
                         </div>
                       </td>
 
@@ -289,15 +288,7 @@ const TraineesTable = ({
 
                       {/* Actions */}
                       <td className="px-4 py-4 text-center">
-                        <button
-                          type="button"
-                          disabled
-                          aria-label={`إجراءات ${trainee.name}`}
-                          title="الإجراءات ستتوفر لاحقاً"
-                          className="inline-flex rounded-md p-2"
-                        >
-                          <Ellipsis size={20} />
-                        </button>
+                        <Link to={`/trainees/${trainee.id}`} aria-label={`عرض ملف ${trainee.name}`} className="inline-flex rounded-md p-2 hover:text-primary"><Ellipsis size={20} /></Link>
                       </td>
                     </tr>
                   );

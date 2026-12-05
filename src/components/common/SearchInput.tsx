@@ -15,8 +15,8 @@ const SearchInput = ({
 }: SearchInputProps) => {
   return (
     <div
-      className={`relative flex h-[52px] items-center
-                  rounded-md border border-border
+      className={`relative flex h-[var(--control-height)] items-center
+                  rounded-md border border-border-strong
                   bg-white transition-colors
                   focus-within:border-primary
                   focus-within:ring-1
@@ -24,7 +24,7 @@ const SearchInput = ({
                   ${className}`}
     >
       <Search
-        size={22}
+        size={16}
         className="pointer-events-none absolute right-3 text-[#858E88]"
         aria-hidden="true"
       />
@@ -36,7 +36,7 @@ const SearchInput = ({
         placeholder={placeholder}
         aria-label={placeholder}
         className="h-full w-full bg-transparent
-                   pr-11 pl-10 text-lg font-semibold text-heading
+                   pr-10 pl-10 text-sm leading-5 text-heading
                    outline-none placeholder:text-muted"
       />
 

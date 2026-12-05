@@ -35,7 +35,7 @@ const MainLayout = () => {
 
       {/* Desktop Sidebar */}
       <div
-        className="sticky top-0 hidden h-dvh w-[274px]
+        className="sticky top-0 hidden h-dvh w-[var(--layout-sidebar-width)]
                    shrink-0 border-l border-border
                    md:block"
       >
@@ -65,7 +65,7 @@ const MainLayout = () => {
         </div>
 
         {/* Current Page */}
-        <main className="min-w-0 flex-1 p-4 md:p-6 xl:px-[38px] xl:pt-[50px] xl:pb-[42px]">
+        <main className="min-w-0 flex-1 bg-white p-4 md:p-6 xl:p-[var(--layout-content-padding)]">
           <Outlet />
         </main>
 

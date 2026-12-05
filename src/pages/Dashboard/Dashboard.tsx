@@ -7,9 +7,12 @@ import TraineesTable from "../../components/dashboard/TraineesTable";
 import useDashboardFilters from "../../hooks/useDashboardFilters";
 import useTraineesTable from "../../hooks/useTraineesTable";
 
-import { mockTrainees } from "../../constants/trainees";
+import { useGymStore } from "../../store/GymStore";
+import { useNavigate } from "react-router";
 
 const Dashboard = () => {
+  const { trainees } = useGymStore();
+  const navigate = useNavigate();
 
   const {
     filters,
@@ -24,7 +27,7 @@ const Dashboard = () => {
     page,
     pageSize,
     setPage,
-  } = useTraineesTable(mockTrainees, filters);
+  } = useTraineesTable(trainees, filters);
 
   const currentDate = new Intl.DateTimeFormat("ar-SY", {
     weekday: "long",
@@ -34,7 +37,7 @@ const Dashboard = () => {
   }).format(new Date());
 
   return (
-    <div className="min-w-0 space-y-10">
+    <div className="min-w-0">
 
       {/* Page Header */}
       <div
@@ -42,36 +45,35 @@ const Dashboard = () => {
                    sm:flex-row sm:items-center
                    sm:justify-between"
       >
-        <div className="space-y-3">
-          <h1 className="text-[32px] font-bold leading-tight text-heading">
+        <div className="space-y-2">
+          <h1 className="text-[28px] font-medium leading-[44px] text-heading">
             لوحة التحكم
           </h1>
 
-          <p className="text-lg font-semibold text-muted">
+          <p className="text-sm leading-6 text-muted">
             {currentDate}
           </p>
         </div>
 
         <button
           type="button"
-          disabled
-          title="سيتم تفعيل الإضافة لاحقاً"
-          className="flex h-12 w-fit items-center gap-2
-                     rounded-md bg-primary px-5
-                     text-base font-medium text-white
+          onClick={() => navigate("/trainees")}
+          className="flex h-10 w-fit items-center gap-2
+                     rounded-md bg-primary px-4
+                     text-sm font-medium text-white
                      transition-colors hover:bg-primary-hover
                      disabled:opacity-100"
         >
-          <Plus size={22} />
+          <Plus size={16} />
           إضافة متدرب
         </button>
       </div>
 
       {/* Statistics */}
-      <DashboardStats />
+      <div className="mt-6"><DashboardStats /></div>
 
       {/* Filters and Table */}
-      <div className="min-w-0 space-y-9 pt-2">
+      <div className="mt-8 min-w-0 space-y-8">
 
         <DashboardFilters
           filters={filters}

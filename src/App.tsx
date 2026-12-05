@@ -9,10 +9,12 @@ import MainLayout from "./components/layout/MainLayout";
 import Login from "./pages/Login/Login";
 
 import { routesConfig } from "./routesConfig";
+import { GymStoreProvider } from "./store/GymStore";
+import TraineeProfile from "./pages/Trainees/TraineeProfile";
 
 const App = () => {
   return (
-    <BrowserRouter>
+    <GymStoreProvider><BrowserRouter>
       <Routes>
 
         {/* Public Routes */}
@@ -33,6 +35,7 @@ const App = () => {
               element={<Component />}
             />
           ))}
+          <Route path="/trainees/:id" element={<TraineeProfile />} />
 
           <Route
             path="*"
@@ -42,7 +45,7 @@ const App = () => {
         </Route>
 
       </Routes>
-    </BrowserRouter>
+    </BrowserRouter></GymStoreProvider>
   );
 };
 

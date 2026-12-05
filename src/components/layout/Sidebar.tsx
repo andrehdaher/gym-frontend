@@ -18,24 +18,21 @@ const Sidebar = ({
   userRole = "مدير النادي",
 }: SidebarProps) => {
   return (
-    <aside className="flex h-full w-full flex-col bg-white p-4">
+    <aside className="flex h-full w-full flex-col items-end gap-6 bg-white px-4 py-6">
 
       {/* Logo */}
-      <div
-        className="mb-2 flex h-[68px] items-center
-                   justify-center"
-      >
+      <div className="flex w-full items-center justify-center">
         <img
           src={indexLogo}
           alt="INDEX"
-          className="h-6 w-[120px]"
+          className="h-5 w-[100px]"
         />
       </div>
 
       {/* Navigation */}
       <nav
         aria-label="القائمة الرئيسية"
-        className="space-y-2"
+        className="w-full space-y-2"
       >
         {navigationItems.map((item) => {
           const Icon = item.icon;
@@ -46,8 +43,8 @@ const Sidebar = ({
               to={item.path}
               onClick={onNavigate}
               className={({ isActive }) =>
-                `flex h-12 items-center gap-3 rounded-md
-                 px-4 text-base transition-colors
+                `flex h-10 w-full items-center gap-3 rounded-md
+                 px-3 text-[13px] font-medium leading-6 transition-colors
                  ${
                    isActive
                      ? "bg-primary text-white"
@@ -55,23 +52,23 @@ const Sidebar = ({
                  }`
               }
             >
-              <Icon size={22} aria-hidden="true" />
+              <Icon size={20} className="shrink-0" aria-hidden="true" />
 
-              <span>{item.title}</span>
+              <span className="min-w-0 flex-1 whitespace-nowrap text-right">{item.title}</span>
             </NavLink>
           );
         })}
       </nav>
 
       {/* User Information */}
-      <div className="mt-auto space-y-6 px-2 pt-8">
+      <div className="mt-auto w-full space-y-6">
 
-        <div className="space-y-1">
-          <p className="text-base font-bold text-heading">
+        <div className="space-y-0 text-right">
+          <p className="text-[13px] font-medium leading-6 text-heading">
             {userName}
           </p>
 
-          <p className="text-sm text-muted">
+          <p className="text-xs leading-5 text-muted">
             {userRole}
           </p>
         </div>
@@ -80,14 +77,14 @@ const Sidebar = ({
         <button
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3
-                     rounded-md px-3 py-3
-                     text-base font-medium text-danger
+          className="flex h-10 w-full items-center gap-3
+                     rounded-md px-3
+                     text-[13px] font-medium leading-6 text-danger
                      transition-colors hover:bg-red-50"
         >
-          <LogOut size={20} />
+          <LogOut size={20} className="shrink-0" />
 
-          تسجيل الخروج
+          <span className="min-w-0 flex-1 whitespace-nowrap text-right">تسجيل الخروج</span>
         </button>
 
       </div>
