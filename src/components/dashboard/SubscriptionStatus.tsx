@@ -3,11 +3,17 @@ import {
   CircleX,
   TriangleAlert,
 } from "lucide-react";
+import type { MouseEventHandler } from "react";
 
 import type { Trainee } from "../../types/trainee";
 
 interface SubscriptionStatusProps {
   status: Trainee["status"];
+  isSelected?: boolean;
+  traineeName: string;
+  isOpen: boolean;
+  menuId: string;
+  onClick: MouseEventHandler<HTMLButtonElement>;
 }
 
 const statusConfig = {
@@ -32,20 +38,39 @@ const statusConfig = {
 
 const SubscriptionStatus = ({
   status,
+  isSelected = false,
+  traineeName,
+  isOpen,
+  menuId,
+  onClick,
 }: SubscriptionStatusProps) => {
   const config = statusConfig[status];
 
   const Icon = config.icon;
 
   return (
-    <span
+    <button
+      type="button"
+      onClick={onClick}
+      aria-label={`حالة ${traineeName}: ${config.label}، عرض الإجراءات`}
+      aria-expanded={isOpen}
+      aria-controls={isOpen ? menuId : undefined}
       className={`inline-flex items-center gap-1.5
-                  whitespace-nowrap text-base font-semibold
-                  ${config.className}`}
+                  whitespace-nowrap rounded-md
+                  px-2 py-1 text-sm font-medium
+                  transition-colors focus-visible:outline-2
+                  focus-visible:outline-offset-2 focus-visible:outline-primary
+                  ${config.className}
+                  ${
+                    isSelected
+                      ? "bg-white"
+                      : "bg-transparent hover:bg-gray-100"
+                  }`}
     >
-      <Icon size={22} aria-hidden="true" />
+      <Icon size={16} aria-hidden="true" />
+
       {config.label}
-    </span>
+    </button>
   );
 };
 

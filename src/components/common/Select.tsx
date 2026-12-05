@@ -68,7 +68,7 @@ function Select<T extends string>({
       (option) => option === document.activeElement
     );
 
-    let nextIndex = currentIndex;
+    let nextIndex: number;
 
     if (event.key === "ArrowDown") {
       nextIndex = (currentIndex + 1) % options.length;

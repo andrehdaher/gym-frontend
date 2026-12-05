@@ -58,3 +58,9 @@ export const getPackageLabel = (
 
   return labels[packageType];
 };
+
+export const canRenewSubscription = (
+  status: Trainee["status"]
+): boolean => {
+  return status === "expired" || status === "expiring";
+};

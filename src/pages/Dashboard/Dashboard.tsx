@@ -3,7 +3,7 @@ import { Plus } from "lucide-react";
 import DashboardStats from "../../components/dashboard/DashboardStats";
 import DashboardFilters from "../../components/dashboard/DashboardFilters";
 import TraineesTable from "../../components/dashboard/TraineesTable";
-
+import type { Trainee } from "../../types/trainee";
 import useDashboardFilters from "../../hooks/useDashboardFilters";
 import useTraineesTable from "../../hooks/useTraineesTable";
 
@@ -32,6 +32,14 @@ const Dashboard = () => {
     month: "long",
     day: "numeric",
   }).format(new Date());
+
+  const handleViewAccount = (trainee: Trainee) => {
+  console.log("View account:", trainee);
+};
+
+const handleRenewSubscription = (trainee: Trainee) => {
+  console.log("Renew subscription:", trainee);
+};
 
   return (
     <div className="min-w-0 space-y-10">
@@ -86,14 +94,16 @@ const Dashboard = () => {
           }}
         />
 
-        <TraineesTable
-          key={JSON.stringify([filters, page])}
-          trainees={pageTrainees}
-          totalItems={totalItems}
-          page={page}
-          pageSize={pageSize}
-          onPageChange={setPage}
-        />
+  <TraineesTable
+  key={JSON.stringify([filters, page])}
+  trainees={pageTrainees}
+  totalItems={totalItems}
+  page={page}
+  pageSize={pageSize}
+  onPageChange={setPage}
+  onViewAccount={handleViewAccount}
+  onRenewSubscription={handleRenewSubscription}
+/>
 
       </div>
     </div>
