@@ -64,3 +64,50 @@ export const canRenewSubscription = (
 ): boolean => {
   return status === "expired" || status === "expiring";
 };
+
+const subscriptionMonths: Record<Trainee["package"], number> = {
+  monthly: 1,
+  semiAnnual: 6,
+  annual: 12,
+};
+
+export const formatLocalDate = (date: Date): string => {
+  const year = date.getFullYear();
+
+  const month = String(
+    date.getMonth() + 1
+  ).padStart(2, "0");
+
+  const day = String(
+    date.getDate()
+  ).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+};
+
+export const getSubscriptionDates = (
+  packageType: Trainee["package"],
+  start = new Date()
+) => {
+  const months = subscriptionMonths[packageType];
+
+  const year = start.getFullYear();
+  const month = start.getMonth() + months;
+
+  const lastDay = new Date(
+    year,
+    month + 1,
+    0
+  ).getDate();
+
+  const end = new Date(
+    year,
+    month,
+    Math.min(start.getDate(), lastDay)
+  );
+
+  return {
+    startDate: formatLocalDate(start),
+    expiryDate: formatLocalDate(end),
+  };
+};

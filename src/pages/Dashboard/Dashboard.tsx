@@ -6,8 +6,15 @@ import TraineesTable from "../../components/dashboard/TraineesTable";
 import type { Trainee } from "../../types/trainee";
 import useDashboardFilters from "../../hooks/useDashboardFilters";
 import useTraineesTable from "../../hooks/useTraineesTable";
+import TraineesEmptyState from "../../components/dashboard/TraineesEmptyState";
+import { useState } from "react";
 
-import { mockTrainees } from "../../constants/trainees";
+import AddTraineeModal from "../../components/trainees/AddTraineeModal";
+
+import useTrainees from "../../hooks/useTrainees";
+
+import type { NewTrainee } from "../../types/trainee";
+
 
 const Dashboard = () => {
 
@@ -17,14 +24,20 @@ const Dashboard = () => {
     resetFilters,
     hasActiveFilters,
   } = useDashboardFilters();
+  const [isAddModalOpen, setIsAddModalOpen] =
+  useState(false);
 
-  const {
-    pageTrainees,
-    totalItems,
-    page,
-    pageSize,
-    setPage,
-  } = useTraineesTable(mockTrainees, filters);
+const { trainees, addTrainee } = useTrainees();
+
+const hasTrainees = trainees.length > 0;
+
+const {
+  pageTrainees,
+  totalItems,
+  page,
+  pageSize,
+  setPage,
+} = useTraineesTable(trainees, filters);
 
   const currentDate = new Intl.DateTimeFormat("ar-SY", {
     weekday: "long",
@@ -39,6 +52,24 @@ const Dashboard = () => {
 
 const handleRenewSubscription = (trainee: Trainee) => {
   console.log("Renew subscription:", trainee);
+};
+
+
+const handleAddTrainee = () => {
+  setIsAddModalOpen(true);
+};
+
+const handleCloseAddModal = () => {
+  setIsAddModalOpen(false);
+};
+
+const handleConfirmAddTrainee = (
+  trainee: NewTrainee
+) => {
+  addTrainee(trainee);
+
+  resetFilters();
+  setPage(1);
 };
 
   return (
@@ -60,54 +91,67 @@ const handleRenewSubscription = (trainee: Trainee) => {
           </p>
         </div>
 
-        <button
-          type="button"
-          disabled
-          title="سيتم تفعيل الإضافة لاحقاً"
-          className="flex h-12 w-fit items-center gap-2
-                     rounded-md bg-primary px-5
-                     text-base font-medium text-white
-                     transition-colors hover:bg-primary-hover
-                     disabled:opacity-100"
-        >
-          <Plus size={22} />
-          إضافة متدرب
-        </button>
+<button
+  type="button"
+  onClick={handleAddTrainee}
+  className="flex w-fit items-center gap-2
+             rounded-md bg-primary
+             px-4 py-2.5 text-sm font-medium
+             text-white transition-colors
+             hover:bg-primary-hover"
+>
+  <Plus size={18} />
+
+  إضافة متدرب
+</button>
       </div>
 
       {/* Statistics */}
-      <DashboardStats />
-
+<DashboardStats />
       {/* Filters and Table */}
       <div className="min-w-0 space-y-9 pt-2">
+{!hasTrainees ? (
+  <TraineesEmptyState
+    onAddTrainee={handleAddTrainee}
+  />
+) : (
+  <div className="min-w-0 space-y-4">
 
-        <DashboardFilters
-          filters={filters}
-          hasActiveFilters={hasActiveFilters}
-          onFilterChange={(key, value) => {
-            updateFilter(key, value);
-            setPage(1);
-          }}
-          onReset={() => {
-            resetFilters();
-            setPage(1);
-          }}
-        />
+    <DashboardFilters
+      filters={filters}
+      hasActiveFilters={hasActiveFilters}
+      onFilterChange={(key, value) => {
+        updateFilter(key, value);
+        setPage(1);
+      }}
+      onReset={() => {
+        resetFilters();
+        setPage(1);
+      }}
+    />
 
-  <TraineesTable
-  key={JSON.stringify([filters, page])}
-  trainees={pageTrainees}
-  totalItems={totalItems}
-  page={page}
-  pageSize={pageSize}
-  onPageChange={setPage}
-  onViewAccount={handleViewAccount}
-  onRenewSubscription={handleRenewSubscription}
-/>
+    <TraineesTable
+      key={JSON.stringify([filters, page])}
+      trainees={pageTrainees}
+      totalItems={totalItems}
+      page={page}
+      pageSize={pageSize}
+      onPageChange={setPage}
+      onViewAccount={handleViewAccount}
+      onRenewSubscription={handleRenewSubscription}
+    />
 
+  </div>
+)}
       </div>
+      <AddTraineeModal
+  isOpen={isAddModalOpen}
+  onClose={handleCloseAddModal}
+  onAdd={handleConfirmAddTrainee}
+/>
     </div>
   );
+  
 };
 
 export default Dashboard;

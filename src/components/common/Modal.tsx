@@ -9,6 +9,7 @@ interface ModalProps {
   icon?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
+  size?: "default" | "wide";
 }
 
 const Modal = ({
@@ -19,6 +20,9 @@ const Modal = ({
   icon,
   children,
   footer,
+    size = "default",
+
+  
 }: ModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
 
@@ -48,12 +52,17 @@ const Modal = ({
         event.preventDefault();
         onClose();
       }}
-      className="fixed inset-0 m-auto
-                 w-[calc(100%-2rem)] max-w-md
-                 max-h-[90dvh] overflow-y-auto
-                 rounded-xl border border-border
-                 bg-white p-6 text-heading
-                 shadow-xl backdrop:bg-black/65"
+  className={`fixed inset-0 m-auto
+            w-[calc(100%_-_2rem)]
+            max-h-[90dvh] overflow-y-auto
+            rounded-xl border border-border
+            bg-white p-6 text-heading
+            shadow-xl backdrop:bg-black/65
+            ${
+              size === "wide"
+                ? "max-w-[960px] md:p-8"
+                : "max-w-md"
+            }`}
     >
       {icon && (
         <div className="mb-4">
@@ -61,13 +70,14 @@ const Modal = ({
         </div>
       )}
 
-      <h2
-        id={titleId}
-        className="text-lg font-bold"
-      >
-        {title}
-      </h2>
-
+<h2
+  id={titleId}
+  className={`font-bold ${
+    size === "wide" ? "text-2xl" : "text-lg"
+  }`}
+>
+  {title}
+</h2>
       {description && (
         <p
           id={descriptionId}

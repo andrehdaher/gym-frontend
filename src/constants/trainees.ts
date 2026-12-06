@@ -1,21 +1,22 @@
 import type { Trainee } from "../types/trainee";
 
 export const mockTrainees: Trainee[] = [
-  // {
-  //   id: "1",
-  //   name: "أحمد محمد",
-  //   phone: "0965555555",
-  //   package: "monthly",
-  //   status: "expiring",
-  //   expiryDate: getDate(3),
-  // },
+  {
+    id: "1",
+    name: "أحمد محمد",
+    phone: "0965555555",
+    package: "monthly",
+    status: "expiring",
+    expiryDate: new Date(new Date().setDate(new Date().getDate() + 5)).toISOString().split("T")[0],
+
+  },
+
   // {
   //   id: "2",
   //   name: "سارة خالد",
   //   phone: "0954444444",
   //   package: "annual",
   //   status: "active",
-  //   expiryDate: getDate(120),
   // },
   // {
   //   id: "3",
@@ -23,7 +24,6 @@ export const mockTrainees: Trainee[] = [
   //   phone: "0935555555",
   //   package: "monthly",
   //   status: "expired",
-  //   expiryDate: getDate(-2),
   // },
   // {
   //   id: "4",
@@ -31,7 +31,6 @@ export const mockTrainees: Trainee[] = [
   //   phone: "0993333333",
   //   package: "semiAnnual",
   //   status: "active",
-  //   expiryDate: getDate(60),
   // },
   // {
   //   id: "5",
@@ -39,7 +38,6 @@ export const mockTrainees: Trainee[] = [
   //   phone: "0982222222",
   //   package: "monthly",
   //   status: "expiring",
-  //   expiryDate: getDate(5),
   // },
   // {
   //   id: "6",
@@ -47,9 +45,8 @@ export const mockTrainees: Trainee[] = [
   //   phone: "0942222222",
   //   package: "annual",
   //   status: "active",
-  //   expiryDate: getDate(200),
   // },
-  // {
+  // // {
   //   id: "7",
   //   name: "رامي جمال",
   //   phone: "0991111111",

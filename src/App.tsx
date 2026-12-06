@@ -4,6 +4,7 @@ import {
   Route,
   Navigate,
 } from "react-router";
+import TraineesProvider from "./context/TraineesProvider";
 
 import MainLayout from "./components/layout/MainLayout";
 import Login from "./pages/Login/Login";
@@ -12,6 +13,7 @@ import { routesConfig } from "./routesConfig";
 
 const App = () => {
   return (
+    <TraineesProvider>
     <BrowserRouter>
       <Routes>
 
@@ -43,6 +45,7 @@ const App = () => {
 
       </Routes>
     </BrowserRouter>
+    </TraineesProvider>
   );
 };
 

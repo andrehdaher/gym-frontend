@@ -9,8 +9,14 @@ export interface Trainee {
   phone: string;
 
   package: Exclude<SubscriptionPackage, "all">;
-
   status: Exclude<SubscriptionStatus, "all">;
 
   expiryDate: string;
+  startDate?: string;
+  createdAt?: string;
 }
+
+export type NewTrainee = Omit<Trainee, "id"> & {
+  startDate: string;
+  createdAt: string;
+};
