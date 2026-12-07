@@ -1,7 +1,8 @@
+import Button from "../common/Button";
 import { useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 
-import { CreditCard, Ellipsis, UserRound } from "lucide-react";
+import { CreditCard, UserRound } from "lucide-react";
 
 import { canRenewSubscription } from "../../functions/trainees";
 import type { Trainee } from "../../types/trainee";
@@ -72,22 +73,14 @@ const TraineeActions = ({
   menuId,
   onToggle,
 }: TraineeActionsProps) => (
-  <button
+  <Button iconOnly
     type="button"
     onClick={(event) => onToggle(event.currentTarget)}
     aria-label={`إجراءات ${trainee.name}`}
     aria-expanded={isOpen}
     aria-controls={isOpen ? menuId : undefined}
-    className={`inline-flex items-center justify-center rounded-md p-2
-                transition-colors focus-visible:outline-2 focus-visible:outline-offset-2
-                focus-visible:outline-primary ${
-                  isSelected
-                    ? "text-white hover:bg-white/20"
-                    : "text-heading hover:bg-gray-100"
-                }`}
-  >
-    <Ellipsis size={20} aria-hidden="true" />
-  </button>
+    className={isSelected ? "text-[#f4f1ec]" : ""}
+  />
 );
 
 export const TraineeActionsMenu = ({
@@ -158,30 +151,24 @@ export const TraineeActionsMenu = ({
         }
       }}
     >
-      <button
+      <Button variant={canRenew ? "Secondary" : "Primary"}
         type="button"
         onClick={() => handleAction(onViewAccount)}
-        className={`flex h-10 w-full items-center gap-3 rounded-md px-3 text-sm
-                    font-medium transition-colors ${
-                      canRenew
-                        ? "text-heading hover:bg-primary hover:text-white"
-                        : "bg-primary text-white hover:bg-primary-hover"
-                    }`}
+        className="w-full"
       >
         <UserRound size={17} aria-hidden="true" />
         عرض الحساب
-      </button>
+      </Button>
 
       {canRenew && (
-        <button
+        <Button variant="Primary"
           type="button"
           onClick={() => handleAction(onRenewSubscription)}
-          className="flex h-10 w-full items-center gap-3 rounded-md bg-primary px-3
-                     text-sm font-medium text-white transition-colors hover:bg-primary-hover"
+          className="w-full"
         >
           <CreditCard size={17} aria-hidden="true" />
           تجديد الاشتراك
-        </button>
+        </Button>
       )}
     </div>,
     document.body

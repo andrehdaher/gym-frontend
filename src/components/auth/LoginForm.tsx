@@ -1,7 +1,7 @@
+import Button from "../common/Button";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
-import { LoaderCircle } from "lucide-react";
 
 import PasswordInput from "../common/PasswordInput";
 
@@ -192,29 +192,13 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       )}
 
       {/* Submit Button */}
-      <button
+      <Button variant="Primary" size="Large" loading={isLoading}
         type="submit"
         disabled={isLoading}
-        className="flex h-12 w-full items-center
-                   justify-center gap-2 rounded-md
-                   bg-primary text-sm font-medium
-                   text-white transition-colors
-                   hover:bg-primary-hover
-                   disabled:opacity-60"
+        className="w-full"
       >
-        {isLoading ? (
-          <>
-            <LoaderCircle
-              size={18}
-              className="animate-spin"
-            />
-
-            جارٍ تسجيل الدخول...
-          </>
-        ) : (
-          "تسجيل الدخول"
-        )}
-      </button>
+        {isLoading ? "جارٍ تسجيل الدخول..." : "تسجيل الدخول"}
+      </Button>
     </form>
   );
 };

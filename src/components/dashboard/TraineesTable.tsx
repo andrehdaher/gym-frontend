@@ -1,19 +1,10 @@
+import Button from "../common/Button";
 import { useCallback, useId, useState } from "react";
 
-import {
-  Check,
-  UsersRound,
-  LoaderCircle,
-  AlertCircle,
-} from "lucide-react";
+import { Check, UsersRound, LoaderCircle, AlertCircle } from "lucide-react";
 
-import TraineeActions, {
-  TraineeActionsMenu,
-} from "./TraineeActions";
-import type {
-  MenuPlacement,
-  OpenTraineeMenu,
-} from "./TraineeActions";
+import TraineeActions, { TraineeActionsMenu } from "./TraineeActions";
+import type { MenuPlacement, OpenTraineeMenu } from "./TraineeActions";
 
 import SubscriptionStatus from "./SubscriptionStatus";
 import Pagination from "../common/Pagination";
@@ -62,28 +53,24 @@ const TraineesTable = ({
   const toggleMenu = (
     trainee: Trainee,
     trigger: HTMLButtonElement,
-    placement: MenuPlacement
+    placement: MenuPlacement,
   ) => {
     setOpenMenu((current) =>
       current?.trainee.id === trainee.id && current.trigger === trigger
         ? null
-        : { trainee, trigger, placement }
+        : { trainee, trigger, placement },
     );
   };
 
   const allSelected =
     trainees.length > 0 &&
-    trainees.every((trainee) =>
-      selectedIds.includes(trainee.id)
-    );
+    trainees.every((trainee) => selectedIds.includes(trainee.id));
 
   const toggleSelectAll = () => {
     if (allSelected) {
       setSelectedIds([]);
     } else {
-      setSelectedIds(
-        trainees.map((trainee) => trainee.id)
-      );
+      setSelectedIds(trainees.map((trainee) => trainee.id));
     }
   };
 
@@ -91,7 +78,7 @@ const TraineesTable = ({
     setSelectedIds((previous) =>
       previous.includes(id)
         ? previous.filter((item) => item !== id)
-        : [...previous, id]
+        : [...previous, id],
     );
   };
 
@@ -99,13 +86,11 @@ const TraineesTable = ({
     <section
       aria-label="المتدربون والاشتراكات"
       aria-busy={isLoading}
-      className="min-w-0 overflow-hidden rounded-lg
-                 border border-border bg-white"
+      className="min-w-0 overflow-hidden rounded-lg border border-border bg-white"
     >
       {/* Table Header */}
       <div
-        className="flex h-[76px] items-center justify-between
-                   gap-3 border-b border-border px-7"
+        className="flex h-19 items-center justify-betwe gap-3 border-b border-border px-7"
       >
         <h2 className="text-[22px] font-bold text-heading">
           المتدربون والاشتراكات
@@ -123,79 +108,56 @@ const TraineesTable = ({
           className="flex min-h-64 flex-col
                      items-center justify-center gap-3"
         >
-          <LoaderCircle
-            size={30}
-            className="animate-spin text-primary"
-          />
+          <LoaderCircle size={30} className="animate-spin text-primary" />
 
-          <p className="text-sm text-muted">
-            جارٍ تحميل البيانات...
-          </p>
+          <p className="text-sm text-muted">جارٍ تحميل البيانات...</p>
         </div>
-
-      /* Error State */
-      ) : error ? (
+      ) : /* Error State */
+      error ? (
         <div
           role="alert"
           className="flex min-h-64 flex-col
                      items-center justify-center gap-3 p-4"
         >
-          <AlertCircle
-            size={36}
-            className="text-danger"
-          />
+          <AlertCircle size={36} className="text-danger" />
 
           <h3 className="font-bold text-heading">
             حدث خطأ أثناء تحميل البيانات
           </h3>
 
-          <p className="text-sm text-muted">
-            {error}
-          </p>
+          <p className="text-sm text-muted">{error}</p>
 
           {onRetry && (
-            <button
+            <Button variant="Primary"
               type="button"
               onClick={onRetry}
-              className="rounded-md bg-primary
-                         px-4 py-2 text-sm text-white"
             >
               إعادة المحاولة
-            </button>
+            </Button>
           )}
         </div>
-
-      /* Empty State */
-      ) : trainees.length === 0 ? (
+      ) : /* Empty State */
+      trainees.length === 0 ? (
         <div
           role="status"
           className="flex min-h-64 flex-col
                      items-center justify-center gap-3 p-4"
         >
-          <UsersRound
-            size={42}
-            className="text-muted"
-          />
+          <UsersRound size={42} className="text-muted" />
 
-          <h3 className="font-bold text-heading">
-            لا توجد بيانات
-          </h3>
+          <h3 className="font-bold text-heading">لا توجد بيانات</h3>
 
           <p className="text-center text-sm text-muted">
             لا يوجد متدربون مطابقون لمعايير البحث
           </p>
-
         </div>
       ) : (
         <>
           {/* Table */}
           <div className="overflow-x-auto">
-            <table
-              className="w-full min-w-[1000px]
-                         border-collapse text-right text-base"
-            >
+            <table className="w-full min-w-250 border-collapse text-right text-base">
               <thead
-                className="h-[76px] border-b border-border
+                className="h-19 border-b border-border
                            bg-[#F3F0EB] text-sm text-muted"
               >
                 <tr>
@@ -229,37 +191,34 @@ const TraineesTable = ({
                     الحالة
                   </th>
 
-                  <th
-                    scope="col"
-                    className="px-4 py-4 text-center font-medium"
-                  >
+                  <th scope="col" className="px-4 py-4 text-center font-medium">
                     الإجراءات
                   </th>
                 </tr>
               </thead>
-<tbody>
-  {trainees.map((trainee) => {
-    const isSelected = selectedIds.includes(trainee.id);
+              <tbody>
+                {trainees.map((trainee) => {
+                  const isSelected = selectedIds.includes(trainee.id);
 
-    return (
-      <tr
-        key={trainee.id}
-        className={`transition-colors duration-150
+                  return (
+                    <tr
+                      key={trainee.id}
+                      className={`transition-colors duration-150
                     ${
                       isSelected
                         ? "bg-primary text-white"
                         : "bg-white text-heading hover:bg-gray-50"
                     }`}
-      >
-        {/* Checkbox */}
-        <td className="px-4 py-4">
-          <div className="relative h-4 w-4">
-            <input
-              type="checkbox"
-              checked={isSelected}
-              onChange={() => toggleSelect(trainee.id)}
-              aria-label={`تحديد ${trainee.name}`}
-              className={`peer h-4 w-4 cursor-pointer
+                    >
+                      {/* Checkbox */}
+                      <td className="px-4 py-4">
+                        <div className="relative h-4 w-4">
+                          <input
+                            type="checkbox"
+                            checked={isSelected}
+                            onChange={() => toggleSelect(trainee.id)}
+                            aria-label={`تحديد ${trainee.name}`}
+                            className={`peer h-4 w-4 cursor-pointer
                           appearance-none rounded-sm
                           border transition-colors
                           focus-visible:outline-2
@@ -269,29 +228,29 @@ const TraineesTable = ({
                               ? "border-white bg-transparent focus-visible:outline-white"
                               : "border-gray-400 bg-white focus-visible:outline-primary"
                           }`}
-            />
+                          />
 
-            <Check
-              size={13}
-              aria-hidden="true"
-              className="pointer-events-none absolute
+                          <Check
+                            size={13}
+                            aria-hidden="true"
+                            className="pointer-events-none absolute
                          left-1/2 top-1/2
                          -translate-x-1/2
                          -translate-y-1/2
                          text-white opacity-0
                          peer-checked:opacity-100"
-            />
-          </div>
-        </td>
+                          />
+                        </div>
+                      </td>
 
-        {/* Trainee Name */}
-        <td className="px-4 py-4">
-          <div
-            className="flex items-center gap-3
+                      {/* Trainee Name */}
+                      <td className="px-4 py-4">
+                        <div
+                          className="flex items-center gap-3
                        whitespace-nowrap"
-          >
-            <div
-              className={`flex h-9 w-9 shrink-0
+                        >
+                          <div
+                            className={`flex h-9 w-9 shrink-0
                           items-center justify-center
                           rounded-full text-xs
                           font-bold transition-colors
@@ -300,79 +259,77 @@ const TraineesTable = ({
                               ? "bg-white text-heading"
                               : "bg-primary text-white"
                           }`}
-            >
-              {getInitials(trainee.name)}
-            </div>
+                          >
+                            {getInitials(trainee.name)}
+                          </div>
 
-            <span
-              className={`font-bold ${
-                isSelected
-                  ? "text-white"
-                  : "text-heading"
-              }`}
-            >
-              {trainee.name}
-            </span>
-          </div>
-        </td>
+                          <span
+                            className={`font-bold ${
+                              isSelected ? "text-white" : "text-heading"
+                            }`}
+                          >
+                            {trainee.name}
+                          </span>
+                        </div>
+                      </td>
 
-        {/* Phone */}
-        <td className="whitespace-nowrap px-4 py-4">
-          <span dir="ltr">
-            {trainee.phone}
-          </span>
-        </td>
+                      {/* Phone */}
+                      <td className="whitespace-nowrap px-4 py-4">
+                        <span dir="ltr">{trainee.phone}</span>
+                      </td>
 
-        {/* Package */}
-        <td
-          className="whitespace-nowrap
+                      {/* Package */}
+                      <td
+                        className="whitespace-nowrap
                      px-4 py-4 font-medium"
-        >
-          {getPackageLabel(trainee.package)}
-        </td>
+                      >
+                        {getPackageLabel(trainee.package)}
+                      </td>
 
-        {/* Expiry Date */}
-        <td
-          className="whitespace-nowrap
+                      {/* Expiry Date */}
+                      <td
+                        className="whitespace-nowrap
                      px-4 py-4 font-medium"
-        >
-          {formatExpiryDate(trainee.expiryDate)}
-        </td>
+                      >
+                        {formatExpiryDate(trainee.expiryDate)}
+                      </td>
 
-        {/* Status */}
-        <td className="px-4 py-4">
-          <SubscriptionStatus
-            status={trainee.status}
-            isSelected={isSelected}
-            traineeName={trainee.name}
-            isOpen={
-              openMenu?.trainee.id === trainee.id &&
-              openMenu.placement === "status"
-            }
-            menuId={menuId}
-            onClick={(event) =>
-              toggleMenu(trainee, event.currentTarget, "status")
-            }
-          />
-        </td>
+                      {/* Status */}
+                      <td className="px-4 py-4">
+                        <SubscriptionStatus
+                          status={trainee.status}
+                          isSelected={isSelected}
+                          traineeName={trainee.name}
+                          isOpen={
+                            openMenu?.trainee.id === trainee.id &&
+                            openMenu.placement === "status"
+                          }
+                          menuId={menuId}
+                          onClick={(event) =>
+                            toggleMenu(trainee, event.currentTarget, "status")
+                          }
+                        />
+                      </td>
 
-        {/* Actions */}
-        <td className="px-4 py-4 text-center">
-          <TraineeActions
-            trainee={trainee}
-            isSelected={isSelected}
-            isOpen={
-              openMenu?.trainee.id === trainee.id &&
-              openMenu.placement === "actions"
-            }
-            menuId={menuId}
-            onToggle={(trigger) => toggleMenu(trainee, trigger, "actions")}
-          />
-        </td>
-      </tr>
-    );
-  })}
-</tbody>
+                      {/* Actions */}
+                      <td className="px-4 py-4 text-center">
+                        <TraineeActions
+                          trainee={trainee}
+                          isSelected={isSelected}
+                          isOpen={
+                            openMenu?.trainee.id === trainee.id &&
+                            openMenu.placement === "actions"
+                          }
+                          menuId={menuId}
+                          onToggle={(trigger) =>
+                            toggleMenu(trainee, trigger, "actions")
+                          }
+                        />
+                      </td>
+                    </tr>
+                  );
+                })}
+              </tbody>
             </table>
           </div>
 
@@ -384,15 +341,6 @@ const TraineesTable = ({
               onViewAccount={onViewAccount}
               onRenewSubscription={onRenewSubscription}
             />
-          )}
-
-          {/* Selected Items */}
-          {selectedIds.length > 0 && (
-            <div className="bg-orange-50 px-4 py-2">
-              <p className="text-xs font-medium text-heading">
-                تم تحديد {selectedIds.length} متدرب
-              </p>
-            </div>
           )}
 
           {/* Pagination */}

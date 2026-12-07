@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import {
   CircleCheck,
   CircleX,
@@ -49,7 +50,7 @@ const SubscriptionStatus = ({
   const Icon = config.icon;
 
   return (
-    <button
+    <Button variant="Tertiary" unstyled
       type="button"
       onClick={onClick}
       aria-label={`حالة ${traineeName}: ${config.label}، عرض الإجراءات`}
@@ -70,7 +71,7 @@ const SubscriptionStatus = ({
       <Icon size={16} aria-hidden="true" />
 
       {config.label}
-    </button>
+    </Button>
   );
 };
 

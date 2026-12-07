@@ -1,3 +1,4 @@
+import Button from "./Button";
 import { Search, X } from "lucide-react";
 
 interface SearchInputProps {
@@ -36,20 +37,18 @@ const SearchInput = ({
         placeholder={placeholder}
         aria-label={placeholder}
         className="h-full w-full bg-transparent
-                   pr-11 pl-10 text-lg font-semibold text-heading
+                   pr-11 pl-12 text-lg font-semibold text-heading
                    outline-none placeholder:text-muted"
       />
 
       {value && (
-        <button
+        <Button iconOnly
           type="button"
           onClick={() => onChange("")}
           aria-label="مسح البحث"
-          className="absolute left-3 text-muted
-                     transition-colors hover:text-danger"
-        >
-          <X size={16} />
-        </button>
+          icon={<X />}
+          className="absolute left-2"
+        />
       )}
     </div>
   );

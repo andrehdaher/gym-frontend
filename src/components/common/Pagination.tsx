@@ -1,3 +1,4 @@
+import Button from "./Button";
 interface PaginationProps {
   page: number;
   pageSize: number;
@@ -32,11 +33,6 @@ const Pagination = ({
     (_, index) => startPage + index
   );
 
-  const buttonClass =
-    "h-12 rounded-md border border-border px-4 " +
-    "text-base transition-colors hover:bg-gray-100 " +
-    "disabled:opacity-40 disabled:cursor-not-allowed";
-
   return (
     <footer
       className="flex flex-col gap-4
@@ -52,43 +48,35 @@ const Pagination = ({
         aria-label="صفحات الجدول"
         className="flex flex-wrap items-center gap-2"
       >
-        <button
+        <Button variant="Outline" size="Large"
           type="button"
           disabled={page === 1}
           onClick={() => onPageChange(page - 1)}
-          className={buttonClass}
         >
           السابق
-        </button>
+        </Button>
 
         {pages.map((pageNumber) => (
-          <button
+          <Button variant={page === pageNumber ? "Primary" : "Tertiary"} size="Large"
             type="button"
             key={pageNumber}
             onClick={() => onPageChange(pageNumber)}
             aria-current={
               page === pageNumber ? "page" : undefined
             }
-            className={`h-12 min-w-12 rounded-md px-2
-                        text-base font-medium transition-colors
-                        ${
-                          page === pageNumber
-                            ? "bg-primary text-white"
-                            : "text-heading hover:bg-gray-100"
-                        }`}
+            className="min-w-12"
           >
             {pageNumber}
-          </button>
+          </Button>
         ))}
 
-        <button
+        <Button variant="Outline" size="Large"
           type="button"
           disabled={page === totalPages}
           onClick={() => onPageChange(page + 1)}
-          className={buttonClass}
         >
           التالي
-        </button>
+        </Button>
       </nav>
     </footer>
   );

@@ -1,3 +1,4 @@
+import Button from "./Button";
 import { useEffect, useId, useRef, useState } from "react";
 import type { KeyboardEvent } from "react";
 import { ChevronDown } from "lucide-react";
@@ -96,7 +97,7 @@ function Select<T extends string>({
 
   return (
     <div ref={containerRef} className={`relative ${className}`}>
-      <button
+      <Button variant="Tertiary" unstyled
         ref={triggerRef}
         type="button"
         disabled={disabled}
@@ -130,7 +131,7 @@ function Select<T extends string>({
           aria-hidden="true"
           className="text-[#858E88]"
         />
-      </button>
+      </Button>
 
       {isOpen && (
         <div
@@ -146,7 +147,7 @@ function Select<T extends string>({
             const Icon = option.icon;
 
             return (
-              <button
+              <Button variant="Tertiary" size="Small" unstyled
                 key={option.value}
                 ref={(element) => {
                   optionRefs.current[index] = element;
@@ -171,7 +172,7 @@ function Select<T extends string>({
                 {Icon && (
                   <Icon size={19} aria-hidden="true" />
                 )}
-              </button>
+              </Button>
             );
           })}
         </div>

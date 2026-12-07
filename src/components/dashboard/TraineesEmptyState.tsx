@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import { UsersRound } from "lucide-react";
 
 interface TraineesEmptyStateProps {
@@ -38,16 +39,13 @@ const TraineesEmptyState = ({
         </p>
 
         {/* Add Trainee Button */}
-        <button
+        <Button variant="Primary" size="Large"
           type="button"
           onClick={onAddTrainee}
-          className="mt-5 rounded-md bg-primary
-                     px-5 py-3 text-sm font-medium
-                     text-white transition-colors
-                     hover:bg-primary-hover"
+          className="mt-5"
         >
           إضافة متدرب
-        </button>
+        </Button>
 
       </div>
     </section>

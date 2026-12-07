@@ -1,3 +1,4 @@
+import Button from "./Button";
 import { useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 
@@ -49,7 +50,7 @@ const PasswordInput = ({
                      }`}
         />
 
-        <button
+        <Button iconOnly
           type="button"
           disabled={disabled}
           onClick={() =>
@@ -60,16 +61,9 @@ const PasswordInput = ({
               ? "إخفاء كلمة المرور"
               : "إظهار كلمة المرور"
           }
-          className="absolute left-3 top-1/2
-                     -translate-y-1/2 text-[#858E88]
-                     hover:text-heading"
-        >
-          {showPassword ? (
-            <EyeOff size={17} />
-          ) : (
-            <Eye size={17} />
-          )}
-        </button>
+          icon={showPassword ? <EyeOff /> : <Eye />}
+          className="absolute left-0.5 top-1/2 -translate-y-1/2"
+        />
       </div>
 
       {error && (

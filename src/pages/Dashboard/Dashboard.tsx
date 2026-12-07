@@ -1,3 +1,4 @@
+import Button from "../../components/common/Button";
 import { Plus } from "lucide-react";
 
 import DashboardStats from "../../components/dashboard/DashboardStats";
@@ -91,19 +92,14 @@ const handleConfirmAddTrainee = (
           </p>
         </div>
 
-<button
+<Button variant="Primary"
   type="button"
-  onClick={handleAddTrainee}
-  className="flex w-fit items-center gap-2
-             rounded-md bg-primary
-             px-4 py-2.5 text-sm font-medium
-             text-white transition-colors
-             hover:bg-primary-hover"
+  onClick={handleAddTrainee} className="w-fit"
 >
   <Plus size={18} />
 
   إضافة متدرب
-</button>
+</Button>
       </div>
 
       {/* Statistics */}

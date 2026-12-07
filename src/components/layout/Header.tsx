@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import { Menu, X } from "lucide-react";
 
 interface HeaderProps {
@@ -15,16 +16,15 @@ const Header = ({
                  gap-4 border-b border-border
                  bg-white px-4 md:px-6 xl:px-10"
     >
-      <button
+      <Button iconOnly
         type="button"
         onClick={onToggleMenu}
-        className="rounded-md p-2 hover:bg-gray-100 md:hidden"
+        className="md:hidden"
+        icon={isMenuOpen ? <X /> : <Menu />}
         aria-label={isMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-navigation"
-      >
-        {isMenuOpen ? <X size={23} /> : <Menu size={23} />}
-      </button>
+      />
 
       <span className="text-base font-medium">
         نادي INDEX

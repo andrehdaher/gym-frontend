@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import { LogOut } from "lucide-react";
 import { NavLink } from "react-router";
 
@@ -77,18 +78,15 @@ const Sidebar = ({
         </div>
 
         {/* Logout Button */}
-        <button
+        <Button variant="Destructive"
           type="button"
           onClick={onLogout}
-          className="flex w-full items-center gap-3
-                     rounded-md px-3 py-3
-                     text-base font-medium text-danger
-                     transition-colors hover:bg-red-50"
+          className="w-full"
         >
           <LogOut size={20} />
 
           تسجيل الخروج
-        </button>
+        </Button>
 
       </div>
     </aside>

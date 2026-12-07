@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import { RotateCcw } from "lucide-react";
 
 import SearchInput from "../common/SearchInput";
@@ -77,17 +78,13 @@ const DashboardFilters = ({
       {/* Reset Filters */}
       {hasActiveFilters && (
         <div className="flex justify-end">
-          <button
+          <Button variant="Tertiary" size="Small"
             type="button"
             onClick={onReset}
-            className="flex items-center gap-2
-                       rounded-md px-3 py-2
-                       text-xs font-medium text-muted
-                       hover:bg-gray-100 hover:text-primary"
           >
             <RotateCcw size={14} />
             إعادة ضبط الفلاتر
-          </button>
+          </Button>
         </div>
       )}
     </section>

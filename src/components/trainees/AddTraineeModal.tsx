@@ -1,3 +1,4 @@
+import Button from "../common/Button";
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
@@ -410,26 +411,19 @@ const AddTraineeModal = ({
         {/* Form Actions */}
         <div className="flex flex-wrap items-center gap-3">
 
-          <button
+          <Button variant="Primary"
             ref={submitButtonRef}
             type="submit"
-            className="rounded-md bg-primary px-5 py-2.5
-                       text-sm font-medium text-white
-                       transition-colors hover:bg-primary-hover"
           >
             إضافة المتدرب
-          </button>
+          </Button>
 
-          <button
+          <Button variant="Outline"
             type="button"
             onClick={handleClose}
-            className="rounded-md border border-[#A0ADBF]
-                       bg-white px-5 py-2.5
-                       text-sm font-medium text-heading
-                       transition-colors hover:bg-gray-100"
           >
             إلغاء
-          </button>
+          </Button>
 
         </div>
       </form>
@@ -483,25 +477,20 @@ const AddTraineeModal = ({
             راجع بيانات المتدرب قبل المتابعة.
           </p>
           <div className="mt-5 flex items-center gap-2">
-            <button
+            <Button variant="Outline" size="Small"
               ref={cancelConfirmationRef}
               type="button"
               onClick={() => setPendingTrainee(null)}
-              className="h-8 rounded-md border border-[#A0ADBF] px-2.5
-                         text-xs font-medium transition-colors hover:bg-gray-100"
             >
               إلغاء
-            </button>
-            <button
+            </Button>
+            <Button variant="Primary" size="Small"
               ref={confirmButtonRef}
               type="button"
               onClick={handleConfirmAdd}
-              className="h-8 rounded-md bg-primary px-2.5 text-xs
-                         font-medium text-white transition-colors
-                         hover:bg-primary-hover"
             >
               تأكيد الإضافة
-            </button>
+            </Button>
           </div>
         </div>
       )}
