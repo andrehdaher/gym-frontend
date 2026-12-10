@@ -8,6 +8,7 @@ import type { MenuPlacement, OpenTraineeMenu } from "./TraineeActions";
 
 import SubscriptionStatus from "./SubscriptionStatus";
 import Pagination from "../common/Pagination";
+import Avatar from "../common/Avatar";
 
 import {
   getInitials,
@@ -249,19 +250,11 @@ const TraineesTable = ({
                           className="flex items-center gap-3
                        whitespace-nowrap"
                         >
-                          <div
-                            className={`flex h-9 w-9 shrink-0
-                          items-center justify-center
-                          rounded-full text-xs
-                          font-bold transition-colors
-                          ${
-                            isSelected
-                              ? "bg-white text-heading"
-                              : "bg-primary text-white"
-                          }`}
-                          >
-                            {getInitials(trainee.name)}
-                          </div>
+                          <Avatar
+                            initials={getInitials(trainee.name)}
+                            size="medium"
+                            inverse={isSelected}
+                          />
 
                           <span
                             className={`font-bold ${

@@ -3,7 +3,7 @@ import { useState } from "react";
 import type { FormEvent } from "react";
 
 
-import PasswordInput from "../common/PasswordInput";
+import Input from "../common/Input";
 
 import { validateLogin } from "../../functions/auth";
 
@@ -73,32 +73,20 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       className="w-full space-y-5"
     >
       {/* Full Name */}
-      <div className="space-y-2">
-        <label
-          htmlFor="fullName"
-          className="block text-sm font-medium text-heading"
-        >
-          أدخل الاسم الكامل
-        </label>
-
-        <input
+      <div>
+        <Input
           id="fullName"
           name="fullName"
-          type="text"
+          label="أدخل الاسم الكامل"
           autoComplete="username"
           placeholder="محمد"
           disabled={isLoading}
           value={credentials.fullName}
-          aria-invalid={Boolean(errors.fullName)}
-          aria-describedby={
-            errors.fullName
-              ? "fullName-error"
-              : undefined
-          }
-          onChange={(event) => {
+          error={errors.fullName}
+          onChange={(next) => {
             setCredentials((previous) => ({
               ...previous,
-              fullName: event.target.value,
+              fullName: next,
             }));
 
             setErrors((previous) => ({
@@ -106,41 +94,18 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
               fullName: undefined,
             }));
           }}
-          className={`h-10 w-full rounded-md border
-                     bg-[#F8F8F8] px-3
-                     text-sm text-heading
-                     outline-none transition-colors
-                     focus:border-primary
-                     focus:ring-1 focus:ring-primary
-                     ${
-                       errors.fullName
-                         ? "border-danger"
-                         : "border-border"
-                     }`}
         />
-
-        {errors.fullName && (
-          <p
-            id="fullName-error"
-            role="alert"
-            className="text-xs text-danger"
-          >
-            {errors.fullName}
-          </p>
-        )}
       </div>
 
       {/* Password */}
-      <div className="space-y-2">
-        <label
-          htmlFor="password"
-          className="block text-sm font-medium text-heading"
-        >
-          أدخل كلمة المرور
-        </label>
-
-        <PasswordInput
+      <div>
+        <Input
           id="password"
+          name="password"
+          kind="password"
+          label="أدخل كلمة المرور"
+          placeholder="••••••••"
+          autoComplete="current-password"
           value={credentials.password}
           error={errors.password}
           disabled={isLoading}

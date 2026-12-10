@@ -1,8 +1,7 @@
 import Button from "../common/Button";
 import { RotateCcw } from "lucide-react";
 
-import SearchInput from "../common/SearchInput";
-import Select from "../common/Select";
+import Input from "../common/Input";
 
 import {
   statusOptions,
@@ -11,6 +10,8 @@ import {
 
 import type {
   DashboardFiltersData,
+  SubscriptionStatus,
+  SubscriptionPackage,
 } from "../../types/filters";
 
 interface DashboardFiltersProps {
@@ -40,10 +41,10 @@ const DashboardFilters = ({
     >
       <div
         className="grid grid-cols-2 gap-3
-                   lg:flex lg:items-center lg:gap-[15px]"
+                   lg:flex lg:items-center lg:gap-3.75"
       >
         {/* Search */}
-        <SearchInput
+        <Input kind="search" aria-label="البحث عن متدرب"
           value={filters.search}
           onChange={(value) =>
             onFilterChange("search", value)
@@ -53,25 +54,25 @@ const DashboardFilters = ({
         />
 
         {/* Status Filter */}
-        <Select
+        <Input kind="select"
           value={filters.status}
           options={statusOptions}
           onChange={(value) =>
-            onFilterChange("status", value)
+            onFilterChange("status", value as SubscriptionStatus)
           }
           ariaLabel="حالة الاشتراك"
-          className="w-full lg:w-[236px]"
+          className="w-full lg:w-59"
         />
 
         {/* Package Filter */}
-        <Select
+        <Input kind="select"
           value={filters.package}
           options={packageOptions}
           onChange={(value) =>
-            onFilterChange("package", value)
+            onFilterChange("package", value as SubscriptionPackage)
           }
           ariaLabel="نوع الباقة"
-          className="w-full lg:w-[236px]"
+          className="w-full lg:w-59"
         />
       </div>
 
