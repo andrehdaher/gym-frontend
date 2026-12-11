@@ -27,7 +27,7 @@ const statusConfig = {
   expiring: {
     label: "قريب الانتهاء",
     icon: TriangleAlert,
-    className: "text-[#C24712]",
+    className: "text-warning",
   },
 
   expired: {
@@ -61,11 +61,10 @@ const SubscriptionStatus = ({
                   px-2 py-1 text-sm font-medium
                   transition-colors focus-visible:outline-2
                   focus-visible:outline-offset-2 focus-visible:outline-primary
-                  ${config.className}
                   ${
                     isSelected
-                      ? "bg-white"
-                      : "bg-transparent hover:bg-gray-100"
+                      ? "bg-transparent text-text-inverse hover:bg-rust"
+                      : `bg-transparent hover:bg-surface-subtle ${config.className}`
                   }`}
     >
       <Icon size={16} aria-hidden="true" />

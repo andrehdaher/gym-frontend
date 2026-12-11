@@ -1,13 +1,13 @@
 import Button from "../common/Button";
 import { useCallback, useId, useState } from "react";
 
-import { Check, UsersRound, LoaderCircle, AlertCircle } from "lucide-react";
+import { UsersRound, LoaderCircle, AlertCircle } from "lucide-react";
+import Table, { type TableColumn, type TableSort } from "../common/Table";
 
 import TraineeActions, { TraineeActionsMenu } from "./TraineeActions";
 import type { MenuPlacement, OpenTraineeMenu } from "./TraineeActions";
 
 import SubscriptionStatus from "./SubscriptionStatus";
-import Pagination from "../common/Pagination";
 import Avatar from "../common/Avatar";
 
 import {
@@ -27,6 +27,8 @@ interface TraineesTableProps {
   pageSize: number;
 
   onPageChange: (page: number) => void;
+  sort: TableSort;
+  onSortChange: (sort: TableSort) => void;
 
   isLoading?: boolean;
   error?: string | null;
@@ -39,6 +41,8 @@ const TraineesTable = ({
   page,
   pageSize,
   onPageChange,
+  sort,
+  onSortChange,
   onViewAccount,
   onRenewSubscription,
   isLoading = false,
@@ -63,25 +67,26 @@ const TraineesTable = ({
     );
   };
 
-  const allSelected =
-    trainees.length > 0 &&
-    trainees.every((trainee) => selectedIds.includes(trainee.id));
-
-  const toggleSelectAll = () => {
-    if (allSelected) {
-      setSelectedIds([]);
-    } else {
-      setSelectedIds(trainees.map((trainee) => trainee.id));
-    }
-  };
-
-  const toggleSelect = (id: string) => {
-    setSelectedIds((previous) =>
-      previous.includes(id)
-        ? previous.filter((item) => item !== id)
-        : [...previous, id],
-    );
-  };
+  const columns: TableColumn<Trainee>[] = [
+    {
+      key: "name",
+      label: "المتدرب",
+      width: "min-w-72",
+      type: "avatar",
+      sortable: true,
+    },
+    { key: "phone", label: "الرقم", width: "w-45", sortable: true },
+    { key: "package", label: "الباقة", width: "w-45", sortable: true },
+    { key: "expiry", label: "تاريخ الانتهاء", width: "w-45", sortable: true },
+    {
+      key: "status",
+      label: "الحالة",
+      width: "w-40",
+      type: "status",
+      sortable: true,
+    },
+    { key: "actions", label: "الإجراءات", width: "w-24", type: "action" },
+  ];
 
   return (
     <section
@@ -90,14 +95,12 @@ const TraineesTable = ({
       className="min-w-0 overflow-hidden rounded-lg border border-border bg-white"
     >
       {/* Table Header */}
-      <div
-        className="flex h-19 items-center justify-betwe gap-3 border-b border-border px-7"
-      >
-        <h2 className="text-[22px] font-bold text-heading">
+      <div className="flex h-16 items-center justify-between gap-3 border-b border-border px-6">
+        <h2 className="text-lg font-medium text-heading">
           المتدربون والاشتراكات
         </h2>
 
-        <span className="text-sm font-semibold text-muted">
+        <span className="text-xs font-medium text-muted">
           {totalItems} متدرب
         </span>
       </div>
@@ -129,10 +132,7 @@ const TraineesTable = ({
           <p className="text-sm text-muted">{error}</p>
 
           {onRetry && (
-            <Button variant="Primary"
-              type="button"
-              onClick={onRetry}
-            >
+            <Button variant="Primary" type="button" onClick={onRetry}>
               إعادة المحاولة
             </Button>
           )}
@@ -154,178 +154,75 @@ const TraineesTable = ({
         </div>
       ) : (
         <>
-          {/* Table */}
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-250 border-collapse text-right text-base">
-              <thead
-                className="h-19 border-b border-border
-                           bg-[#F3F0EB] text-sm text-muted"
-              >
-                <tr>
-                  <th scope="col" className="w-12 px-4 py-4">
-                    <input
-                      type="checkbox"
-                      checked={allSelected}
-                      onChange={toggleSelectAll}
-                      aria-label="تحديد جميع متدربي الصفحة"
-                      className="h-6 w-6 accent-primary"
-                    />
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 font-medium">
-                    المتدرب
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 font-medium">
-                    الرقم
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 font-medium">
-                    الباقة
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 font-medium">
-                    تاريخ الانتهاء
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 font-medium">
-                    الحالة
-                  </th>
-
-                  <th scope="col" className="px-4 py-4 text-center font-medium">
-                    الإجراءات
-                  </th>
-                </tr>
-              </thead>
-              <tbody>
-                {trainees.map((trainee) => {
-                  const isSelected = selectedIds.includes(trainee.id);
-
+          <Table
+            ariaLabel="المتدربون والاشتراكات"
+            columns={columns}
+            rows={trainees}
+            getRowId={(trainee) => trainee.id}
+            selectedIds={selectedIds}
+            onSelectionChange={setSelectedIds}
+            sort={sort}
+            onSortChange={onSortChange}
+            pagination={{
+              page,
+              pageSize,
+              totalItems,
+              onPageChange,
+              itemLabel: "متدرب",
+            }}
+            renderCell={(trainee, key) => {
+              const isSelected = selectedIds.includes(trainee.id);
+              switch (key) {
+                case "name":
                   return (
-                    <tr
-                      key={trainee.id}
-                      className={`transition-colors duration-150
-                    ${
-                      isSelected
-                        ? "bg-primary text-white"
-                        : "bg-white text-heading hover:bg-gray-50"
-                    }`}
-                    >
-                      {/* Checkbox */}
-                      <td className="px-4 py-4">
-                        <div className="relative h-4 w-4">
-                          <input
-                            type="checkbox"
-                            checked={isSelected}
-                            onChange={() => toggleSelect(trainee.id)}
-                            aria-label={`تحديد ${trainee.name}`}
-                            className={`peer h-4 w-4 cursor-pointer
-                          appearance-none rounded-sm
-                          border transition-colors
-                          focus-visible:outline-2
-                          focus-visible:outline-offset-2
-                          ${
-                            isSelected
-                              ? "border-white bg-transparent focus-visible:outline-white"
-                              : "border-gray-400 bg-white focus-visible:outline-primary"
-                          }`}
-                          />
-
-                          <Check
-                            size={13}
-                            aria-hidden="true"
-                            className="pointer-events-none absolute
-                         left-1/2 top-1/2
-                         -translate-x-1/2
-                         -translate-y-1/2
-                         text-white opacity-0
-                         peer-checked:opacity-100"
-                          />
-                        </div>
-                      </td>
-
-                      {/* Trainee Name */}
-                      <td className="px-4 py-4">
-                        <div
-                          className="flex items-center gap-3
-                       whitespace-nowrap"
-                        >
-                          <Avatar
-                            initials={getInitials(trainee.name)}
-                            size="medium"
-                            inverse={isSelected}
-                          />
-
-                          <span
-                            className={`font-bold ${
-                              isSelected ? "text-white" : "text-heading"
-                            }`}
-                          >
-                            {trainee.name}
-                          </span>
-                        </div>
-                      </td>
-
-                      {/* Phone */}
-                      <td className="whitespace-nowrap px-4 py-4">
-                        <span dir="ltr">{trainee.phone}</span>
-                      </td>
-
-                      {/* Package */}
-                      <td
-                        className="whitespace-nowrap
-                     px-4 py-4 font-medium"
-                      >
-                        {getPackageLabel(trainee.package)}
-                      </td>
-
-                      {/* Expiry Date */}
-                      <td
-                        className="whitespace-nowrap
-                     px-4 py-4 font-medium"
-                      >
-                        {formatExpiryDate(trainee.expiryDate)}
-                      </td>
-
-                      {/* Status */}
-                      <td className="px-4 py-4">
-                        <SubscriptionStatus
-                          status={trainee.status}
-                          isSelected={isSelected}
-                          traineeName={trainee.name}
-                          isOpen={
-                            openMenu?.trainee.id === trainee.id &&
-                            openMenu.placement === "status"
-                          }
-                          menuId={menuId}
-                          onClick={(event) =>
-                            toggleMenu(trainee, event.currentTarget, "status")
-                          }
-                        />
-                      </td>
-
-                      {/* Actions */}
-                      <td className="px-4 py-4 text-center">
-                        <TraineeActions
-                          trainee={trainee}
-                          isSelected={isSelected}
-                          isOpen={
-                            openMenu?.trainee.id === trainee.id &&
-                            openMenu.placement === "actions"
-                          }
-                          menuId={menuId}
-                          onToggle={(trigger) =>
-                            toggleMenu(trainee, trigger, "actions")
-                          }
-                        />
-                      </td>
-                    </tr>
+                    <div className="flex items-center gap-2 whitespace-nowrap">
+                      <Avatar
+                        initials={getInitials(trainee.name)}
+                        inverse={isSelected}
+                      />
+                      <span className="font-bold">{trainee.name}</span>
+                    </div>
                   );
-                })}
-              </tbody>
-            </table>
-          </div>
-
+                case "phone":
+                  return <span dir="ltr">{trainee.phone}</span>;
+                case "package":
+                  return getPackageLabel(trainee.package);
+                case "expiry":
+                  return formatExpiryDate(trainee.expiryDate);
+                case "status":
+                  return (
+                    <SubscriptionStatus
+                      status={trainee.status}
+                      isSelected={isSelected}
+                      traineeName={trainee.name}
+                      isOpen={
+                        openMenu?.trainee.id === trainee.id &&
+                        openMenu.placement === "status"
+                      }
+                      menuId={menuId}
+                      onClick={(event) =>
+                        toggleMenu(trainee, event.currentTarget, "status")
+                      }
+                    />
+                  );
+                case "actions":
+                  return (
+                    <TraineeActions
+                      trainee={trainee}
+                      isSelected={isSelected}
+                      isOpen={
+                        openMenu?.trainee.id === trainee.id &&
+                        openMenu.placement === "actions"
+                      }
+                      menuId={menuId}
+                      onToggle={(trigger) =>
+                        toggleMenu(trainee, trigger, "actions")
+                      }
+                    />
+                  );
+              }
+            }}
+          />
           {openMenu && (
             <TraineeActionsMenu
               openMenu={openMenu}
@@ -335,14 +232,6 @@ const TraineesTable = ({
               onRenewSubscription={onRenewSubscription}
             />
           )}
-
-          {/* Pagination */}
-          <Pagination
-            page={page}
-            pageSize={pageSize}
-            totalItems={totalItems}
-            onPageChange={onPageChange}
-          />
         </>
       )}
     </section>

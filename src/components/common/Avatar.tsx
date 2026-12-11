@@ -24,7 +24,7 @@ export default function Avatar({
       aria-hidden="true"
       className={`inline-flex shrink-0 items-center justify-center whitespace-nowrap
         text-xs leading-4 font-medium transition-colors ${sizeClasses[size]}
-        ${inverse ? "bg-white text-heading" : "bg-primary text-white"}
+        ${inverse ? "bg-bone text-secondary" : "bg-primary text-text-inverse"}
         ${className}`}
     >
       <span dir="auto">{initials}</span>

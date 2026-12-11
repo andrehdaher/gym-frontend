@@ -12,7 +12,7 @@ const Header = ({
 }: HeaderProps) => {
   return (
     <header
-      className="flex h-[86px] shrink-0 items-center
+      className="flex h-18 shrink-0 items-center
                  gap-4 border-b border-border
                  bg-white px-4 md:px-6 xl:px-10"
     >

@@ -5,20 +5,14 @@ import { TraineesContext } from "./traineesContext";
 
 import { mockTrainees } from "../constants/trainees";
 
-import type {
-  Trainee,
-  NewTrainee,
-} from "../types/trainee";
+import type { Trainee, NewTrainee } from "../types/trainee";
 
 interface TraineesProviderProps {
   children: ReactNode;
 }
 
-const TraineesProvider = ({
-  children,
-}: TraineesProviderProps) => {
-  const [trainees, setTrainees] =
-    useState<Trainee[]>(mockTrainees);
+const TraineesProvider = ({ children }: TraineesProviderProps) => {
+  const [trainees, setTrainees] = useState<Trainee[]>(mockTrainees);
 
   const addTrainee = (data: NewTrainee) => {
     const newTrainee: Trainee = {
@@ -26,10 +20,7 @@ const TraineesProvider = ({
       id: crypto.randomUUID(),
     };
 
-    setTrainees((previous) => [
-      newTrainee,
-      ...previous,
-    ]);
+    setTrainees((previous) => [newTrainee, ...previous]);
   };
 
   return (

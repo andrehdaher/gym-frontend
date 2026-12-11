@@ -141,8 +141,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
           onSubmit={handleSubmit}
           noValidate
           inert={pendingTrainee !== null}
-          className="mt-2 space-y-6 rounded-lg
-                   border border-border p-4 md:p-8"
+          className="mt-2 space-y-6 rounded-lg border border-border bg-surface p-4 md:p-8"
         >
           {/* Trainee Information */}
           <section className="space-y-4">
@@ -294,8 +293,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
                 }
               }
             }}
-            className="fixed z-50 w-[calc(100vw-2rem)] max-w-88
-                     rounded-lg border border-border bg-white p-5
+            className="fixed z-50 w-[calc(100vw-2rem)] max-w-88 rounded-lg border border-border bg-white p-5
                      text-heading shadow-lg"
           >
             <Info size={18} className="text-primary" aria-hidden="true" />

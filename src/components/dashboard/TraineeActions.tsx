@@ -34,7 +34,7 @@ interface TraineeActionsMenuProps {
 const getMenuPosition = (
   trigger: HTMLButtonElement,
   placement: MenuPlacement,
-  canRenew: boolean
+  canRenew: boolean,
 ) => {
   const rect = trigger.getBoundingClientRect();
   const width = Math.min(160, window.innerWidth - 16);
@@ -73,13 +73,14 @@ const TraineeActions = ({
   menuId,
   onToggle,
 }: TraineeActionsProps) => (
-  <Button iconOnly
+  <Button
+    iconOnly
     type="button"
     onClick={(event) => onToggle(event.currentTarget)}
     aria-label={`إجراءات ${trainee.name}`}
     aria-expanded={isOpen}
     aria-controls={isOpen ? menuId : undefined}
-    className={isSelected ? "text-[#f4f1ec]" : ""}
+    className={isSelected ? "text-text-inverse" : ""}
   />
 );
 
@@ -151,7 +152,8 @@ export const TraineeActionsMenu = ({
         }
       }}
     >
-      <Button variant={canRenew ? "Secondary" : "Primary"}
+      <Button
+        variant={canRenew ? "Secondary" : "Primary"}
         type="button"
         onClick={() => handleAction(onViewAccount)}
         className="w-full"
@@ -161,7 +163,8 @@ export const TraineeActionsMenu = ({
       </Button>
 
       {canRenew && (
-        <Button variant="Primary"
+        <Button
+          variant="Primary"
           type="button"
           onClick={() => handleAction(onRenewSubscription)}
           className="w-full"
@@ -171,7 +174,7 @@ export const TraineeActionsMenu = ({
         </Button>
       )}
     </div>,
-    document.body
+    document.body,
   );
 };
 

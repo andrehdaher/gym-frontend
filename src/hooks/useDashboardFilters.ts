@@ -2,21 +2,16 @@ import { useState } from "react";
 
 import { defaultDashboardFilters } from "../constants/filters";
 
-import type {
-  DashboardFiltersData,
-} from "../types/filters";
+import type { DashboardFiltersData } from "../types/filters";
 
 const useDashboardFilters = () => {
-  const [filters, setFilters] =
-    useState<DashboardFiltersData>(
-      defaultDashboardFilters
-    );
+  const [filters, setFilters] = useState<DashboardFiltersData>(
+    defaultDashboardFilters,
+  );
 
-  const updateFilter = <
-    K extends keyof DashboardFiltersData
-  >(
+  const updateFilter = <K extends keyof DashboardFiltersData>(
     key: K,
-    value: DashboardFiltersData[K]
+    value: DashboardFiltersData[K],
   ) => {
     setFilters((previousFilters) => ({
       ...previousFilters,

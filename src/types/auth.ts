@@ -4,6 +4,4 @@ export interface LoginCredentials {
   rememberMe: boolean;
 }
 
-export type LoginErrors = Partial<
-  Record<"fullName" | "password", string>
->;
+export type LoginErrors = Partial<Record<"fullName" | "password", string>>;

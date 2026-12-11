@@ -1,7 +1,4 @@
-import type {
-  SubscriptionStatus,
-  SubscriptionPackage,
-} from "./filters";
+import type { SubscriptionStatus, SubscriptionPackage } from "./filters";
 
 export interface Trainee {
   id: string;

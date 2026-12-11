@@ -1,8 +1,4 @@
-import {
-  CircleCheck,
-  CircleX,
-  TriangleAlert,
-} from "lucide-react";
+import { CircleCheck, CreditCard, TriangleAlert } from "lucide-react";
 
 import type {
   SelectOption,
@@ -28,13 +24,13 @@ export const statusOptions: SelectOption<SubscriptionStatus>[] = [
   {
     label: "منتهي",
     value: "expired",
-    icon: CircleX,
+    icon: CreditCard,
     className: "text-danger",
   },
 ];
 
 export const packageOptions: SelectOption<SubscriptionPackage>[] = [
-  { label: "جميع الباقات", value: "all" },
+  { label: "جميع الباقات", menuLabel: "الجميع", value: "all" },
   { label: "باقة شهرية", value: "monthly" },
   { label: "باقة نصف سنوية", value: "semiAnnual" },
   { label: "باقة سنوية", value: "annual" },

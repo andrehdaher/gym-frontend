@@ -1,11 +1,6 @@
-import type {
-  LoginCredentials,
-  LoginErrors,
-} from "../types/auth";
+import type { LoginCredentials, LoginErrors } from "../types/auth";
 
-export const validateLogin = (
-  credentials: LoginCredentials
-): LoginErrors => {
+export const validateLogin = (credentials: LoginCredentials): LoginErrors => {
   const errors: LoginErrors = {};
 
   if (!credentials.fullName.trim()) {

@@ -1,8 +1,4 @@
-import {
-  LayoutDashboard,
-  Users,
-  Settings,
-} from "lucide-react";
+import { LayoutDashboard, Users, Settings } from "lucide-react";
 
 export const navigationItems = [
   {

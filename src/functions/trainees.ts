@@ -3,7 +3,7 @@ import type { DashboardFiltersData } from "../types/filters";
 
 export const filterTrainees = (
   trainees: Trainee[],
-  filters: DashboardFiltersData
+  filters: DashboardFiltersData,
 ): Trainee[] => {
   const search = filters.search.trim().toLowerCase();
 
@@ -13,18 +13,12 @@ export const filterTrainees = (
       trainee.phone.includes(search);
 
     const matchesStatus =
-      filters.status === "all" ||
-      trainee.status === filters.status;
+      filters.status === "all" || trainee.status === filters.status;
 
     const matchesPackage =
-      filters.package === "all" ||
-      trainee.package === filters.package;
+      filters.package === "all" || trainee.package === filters.package;
 
-    return (
-      matchesSearch &&
-      matchesStatus &&
-      matchesPackage
-    );
+    return matchesSearch && matchesStatus && matchesPackage;
   });
 };
 
@@ -47,9 +41,7 @@ export const formatExpiryDate = (date: string): string => {
   }).format(new Date(`${date}T00:00:00`));
 };
 
-export const getPackageLabel = (
-  packageType: Trainee["package"]
-): string => {
+export const getPackageLabel = (packageType: Trainee["package"]): string => {
   const labels: Record<Trainee["package"], string> = {
     monthly: "شهري",
     semiAnnual: "نصف سنوي",
@@ -59,9 +51,7 @@ export const getPackageLabel = (
   return labels[packageType];
 };
 
-export const canRenewSubscription = (
-  status: Trainee["status"]
-): boolean => {
+export const canRenewSubscription = (status: Trainee["status"]): boolean => {
   return status === "expired" || status === "expiring";
 };
 
@@ -74,37 +64,25 @@ const subscriptionMonths: Record<Trainee["package"], number> = {
 export const formatLocalDate = (date: Date): string => {
   const year = date.getFullYear();
 
-  const month = String(
-    date.getMonth() + 1
-  ).padStart(2, "0");
+  const month = String(date.getMonth() + 1).padStart(2, "0");
 
-  const day = String(
-    date.getDate()
-  ).padStart(2, "0");
+  const day = String(date.getDate()).padStart(2, "0");
 
   return `${year}-${month}-${day}`;
 };
 
 export const getSubscriptionDates = (
   packageType: Trainee["package"],
-  start = new Date()
+  start = new Date(),
 ) => {
   const months = subscriptionMonths[packageType];
 
   const year = start.getFullYear();
   const month = start.getMonth() + months;
 
-  const lastDay = new Date(
-    year,
-    month + 1,
-    0
-  ).getDate();
+  const lastDay = new Date(year, month + 1, 0).getDate();
 
-  const end = new Date(
-    year,
-    month,
-    Math.min(start.getDate(), lastDay)
-  );
+  const end = new Date(year, month, Math.min(start.getDate(), lastDay));
 
   return {
     startDate: formatLocalDate(start),

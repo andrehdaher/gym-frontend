@@ -28,21 +28,15 @@ const Login = () => {
                    lg:justify-start lg:px-0
                    lg:pt-[16vh]"
       >
-        <div className="w-full max-w-[440px] lg:w-[66%]">
-
+        <div className="w-full max-w-110 lg:w-[66%]">
           {/* Welcome Header */}
           <div className="text-center">
-
             <h1
               className="text-3xl font-extrabold
                          leading-tight text-heading
                          sm:text-4xl xl:text-[44px]"
             >
-              لنبدأ{" "}
-
-              <span className="text-primary">
-                رحلتك معنا
-              </span>
+              لنبدأ <span className="text-primary">رحلتك معنا</span>
             </h1>
 
             <p
@@ -53,23 +47,18 @@ const Login = () => {
               اكتشف أفضل منصة لإدارة النادي الخاص بك.
             </p>
 
-            <p className="mt-3 text-sm text-muted">
-              يرجى إدخال معلوماتك!
-            </p>
-
+            <p className="mt-3 text-sm text-muted">يرجى إدخال معلوماتك!</p>
           </div>
 
           {/* Login Form */}
           <div className="mt-12 lg:mt-20">
             <LoginForm onSubmit={handleLogin} />
           </div>
-
         </div>
       </section>
 
       {/* Left Side - Gym Image */}
       <LoginBanner />
-
     </main>
   );
 };

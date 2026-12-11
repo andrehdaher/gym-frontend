@@ -2,12 +2,12 @@ import { useId, useRef, useState } from "react";
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from "react";
 import {
   CalendarDays,
-  ChevronDown,
   Eye,
   EyeOff,
   Search,
   X,
 } from "lucide-react";
+import CustomSelect from "./CustomSelect";
 
 export type InputKind =
   | "text"
@@ -95,10 +95,11 @@ export default function Input({
     [helperText && hintId, error && errorId].filter(Boolean).join(" ") ||
     undefined;
   const controlClass = `min-w-0 w-full rounded-md border px-3 text-sm text-heading bg-white outline-none transition-colors placeholder:text-muted
-    hover:border-[#8C98A8] focus:border-primary focus:ring-1 focus:ring-primary
-    disabled:cursor-not-allowed disabled:bg-[#EFF0F2] disabled:text-muted read-only:bg-[#EFF0F2]
+    hover:border-border-strong focus:border-primary focus:ring-1 focus:ring-primary
+    disabled:cursor-not-allowed disabled:bg-[#EFF0F2] disabled:text-muted
     ${error ? "border-danger focus:border-danger focus:ring-danger" : "border-border"}
-    ${kind === "textarea" ? "min-h-24 py-2" : "h-10"}
+    ${readOnly ? "bg-[#EFF0F2]" : ""}
+    ${kind === "textarea" ? "min-h-24 py-2" : kind === "search" || kind === "select" ? "h-11" : "h-10"}
     ${leadingIcon || kind === "search" ? "ps-10" : ""} ${trailingIcon || kind === "password" || kind === "date" || kind === "select" || (kind === "search" && currentValue) ? "pe-10" : ""}`;
   const common = {
     id: fieldId,
@@ -150,24 +151,17 @@ export default function Input({
             }
           />
         ) : kind === "select" ? (
-          <select
-            {...common}
-            value={value}
-            defaultValue={defaultValue}
-            onChange={(event) => update(event.target.value)}
-            className={`${controlClass} appearance-none pe-10`}
-          >
-            {placeholder && <option value="">{placeholder}</option>}
-            {options.map((option) => (
-              <option
-                key={option.value}
-                value={option.value}
-                disabled={option.disabled}
-              >
-                {option.label}
-              </option>
-            ))}
-          </select>
+          <CustomSelect
+            id={fieldId}
+            name={name}
+            value={currentValue}
+            options={options}
+            onChange={update}
+            ariaLabel={ariaLabel ?? label}
+            placeholder={placeholder}
+            disabled={disabled}
+            required={required}
+          />
         ) : (
           <input
             {...common}
@@ -224,13 +218,6 @@ export default function Input({
         )}
         {kind === "date" && readOnly && (
           <CalendarDays
-            size={18}
-            className={`${iconClass} inset-e-3 pointer-events-none`}
-            aria-hidden="true"
-          />
-        )}
-        {kind === "select" && (
-          <ChevronDown
             size={18}
             className={`${iconClass} inset-e-3 pointer-events-none`}
             aria-hidden="true"

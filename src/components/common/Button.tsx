@@ -19,7 +19,7 @@ export type ButtonProps = BaseButtonProps & (
   | { iconOnly?: false; icon?: never; children: ReactNode }
 );
 
-const baseClasses = "inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-sans text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-[#a53712] disabled:cursor-not-allowed disabled:bg-[rgba(140,152,168,0.12)] disabled:text-[rgba(21,21,26,0.72)] disabled:opacity-100";
+const baseClasses = "inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-sans text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-rust disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-muted disabled:opacity-100";
 
 const sizeClasses: Record<ButtonSize, string> = {
   Small: "min-h-8 px-[11px]",
@@ -28,14 +28,14 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
-  Primary: "bg-[#ff621f] text-[#f4f1ec] hover:not-disabled:bg-[#a53712] active:not-disabled:bg-[#15151a]",
-  Secondary: "bg-[#f4f1ec] text-[#15151a] hover:not-disabled:bg-[rgba(140,152,168,0.12)] active:not-disabled:bg-[rgba(140,152,168,0.12)]",
-  Tertiary: "text-[#15151a] hover:not-disabled:bg-[rgba(140,152,168,0.12)] active:not-disabled:bg-[rgba(140,152,168,0.12)]",
-  Outline: "border-[#8c98a8] text-[#15151a] hover:not-disabled:bg-[rgba(140,152,168,0.12)] active:not-disabled:bg-[rgba(140,152,168,0.12)] disabled:border-[#8c98a8]",
-  Destructive: "bg-[#a53712] text-[#f4f1ec] hover:not-disabled:bg-[#15151a] active:not-disabled:bg-[#15151a]",
+  Primary: "bg-primary text-text-inverse hover:not-disabled:bg-primary-hover active:not-disabled:bg-secondary",
+  Secondary: "bg-bone text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
+  Tertiary: "text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
+  Outline: "border-border-strong text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle disabled:border-border-strong",
+  Destructive: "bg-rust text-text-inverse hover:not-disabled:bg-secondary active:not-disabled:bg-secondary",
 };
 
-const iconClasses = "inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-transparent p-2 transition-colors duration-150 hover:not-disabled:bg-[#a53712] hover:not-disabled:text-[#f4f1ec] active:not-disabled:bg-[#15151a] active:not-disabled:text-[#f4f1ec] focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-[#a53712] disabled:cursor-not-allowed disabled:bg-transparent disabled:text-[#8c98a8] disabled:opacity-100";
+const iconClasses = "inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-transparent p-2 transition-colors duration-150 hover:not-disabled:bg-rust hover:not-disabled:text-text-inverse active:not-disabled:bg-secondary active:not-disabled:text-text-inverse focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-rust disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled disabled:opacity-100";
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button(
   {

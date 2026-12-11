@@ -19,17 +19,17 @@ const Sidebar = ({
   userRole = "مدير النادي",
 }: SidebarProps) => {
   return (
-    <aside className="flex h-full w-full flex-col bg-white p-4">
+    <aside className="flex h-full w-full flex-col bg-white px-4 py-6">
 
       {/* Logo */}
       <div
-        className="mb-2 flex h-[68px] items-center
+        className="mb-6 flex h-5 items-center
                    justify-center"
       >
         <img
           src={indexLogo}
           alt="INDEX"
-          className="h-6 w-[120px]"
+          className="h-5 w-25"
         />
       </div>
 
@@ -47,16 +47,16 @@ const Sidebar = ({
               to={item.path}
               onClick={onNavigate}
               className={({ isActive }) =>
-                `flex h-12 items-center gap-3 rounded-md
-                 px-4 text-base transition-colors
+                `flex h-10 items-center gap-3 rounded-md
+                 px-3 text-[13px] transition-colors
                  ${
                    isActive
-                     ? "bg-primary text-white"
-                     : "text-muted hover:bg-gray-100"
+                     ? "bg-primary text-text-inverse"
+                     : "text-muted hover:bg-surface-subtle"
                  }`
               }
             >
-              <Icon size={22} aria-hidden="true" />
+              <Icon size={20} aria-hidden="true" />
 
               <span>{item.title}</span>
             </NavLink>
@@ -78,10 +78,10 @@ const Sidebar = ({
         </div>
 
         {/* Logout Button */}
-        <Button variant="Destructive"
+        <Button variant="Tertiary"
           type="button"
           onClick={onLogout}
-          className="w-full"
+          className="w-full text-rust"
         >
           <LogOut size={20} />
 

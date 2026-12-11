@@ -1,52 +1,47 @@
 import {
-  UsersRound,
+  Users,
   CircleCheck,
   TriangleAlert,
   CircleX,
-  UserRoundPlus,
+  UserRound,
 } from "lucide-react";
-
 import type { StatsCardData } from "../types/dashboard";
 
-export const dashboardStats: StatsCardData[] = [
-  {
-    id: "total-trainees",
-    title: "عدد المتدربين",
-    value: 150,
-    description: "جميع المتدربين المسجلين",
-    icon: UsersRound,
-    color: "dark",
-  },
-  {
-    id: "active-trainees",
-    title: "المتدربون الفعالون",
-    value: 24,
-    description: "يشمل قريبة الانتهاء",
-    icon: CircleCheck,
-    color: "success",
-  },
-  {
-    id: "expiring-subscriptions",
-    title: "قريبة الانتهاء",
-    value: 4,
-    description: "خلال 7 أيام",
-    icon: TriangleAlert,
-    color: "warning",
-  },
-  {
-    id: "expired-subscriptions",
-    title: "الاشتراكات المنتهية",
-    value: 12,
-    description: "تحتاج إلى تجديد",
-    icon: CircleX,
-    color: "danger",
-  },
-  {
-    id: "new-trainees",
-    title: "المتدربون الجدد",
-    value: 32,
-    description: "خلال هذا الشهر",
-    icon: UserRoundPlus,
-    color: "info",
-  },
-];
+export const dashboardStats: Omit<StatsCardData, "value" | "previousValue">[] =
+  [
+    {
+      id: "total-trainees",
+      title: "عدد المتدربين",
+      description: "جميع المتدربين المسجلين",
+      icon: Users,
+      color: "dark",
+    },
+    {
+      id: "active-trainees",
+      title: "المتدربون الفعالون",
+      description: "يشمل قريبة الانتهاء",
+      icon: CircleCheck,
+      color: "success",
+    },
+    {
+      id: "expiring-subscriptions",
+      title: "قريبة الانتهاء",
+      description: "خلال ٧ أيام",
+      icon: TriangleAlert,
+      color: "warning",
+    },
+    {
+      id: "expired-subscriptions",
+      title: "الاشتراكات المنتهية",
+      description: "تحتاج إلى تجديد",
+      icon: CircleX,
+      color: "danger",
+    },
+    {
+      id: "new-trainees",
+      title: "المتدربون الجدد",
+      description: "خلال هذا الشهر",
+      icon: UserRound,
+      color: "info",
+    },
+  ];

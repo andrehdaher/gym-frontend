@@ -11,11 +11,10 @@ const TraineesEmptyState = ({
   return (
     <section
       aria-label="لا يوجد متدربون"
-      className="flex min-h-[360px] w-full
+      className="flex min-h-90 w-full
                  flex-col items-center justify-center
-                 rounded-lg border border-border
-                 bg-white px-4 py-10
-                 lg:min-h-[430px]"
+                 rounded-lg border border-border bg-surface px-4 py-10
+                 lg:min-h-107.5"
     >
       <div className="flex flex-col items-center text-center">
 
