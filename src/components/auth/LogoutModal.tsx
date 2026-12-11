@@ -1,6 +1,6 @@
-import Button from "../common/Button";
 import { TriangleAlert } from "lucide-react";
-import Modal from "../common/Modal";
+import ConfirmationDialog from "../common/ConfirmationDialog";
+import Alert from "../common/Alert";
 
 interface LogoutModalProps {
   isOpen: boolean;
@@ -18,13 +18,17 @@ const LogoutModal = ({
   error = null,
 }: LogoutModalProps) => {
   return (
-    <Modal
+    <ConfirmationDialog
       isOpen={isOpen}
       onClose={() => {
         if (!isLoading) onClose();
       }}
       title="هل أنت متأكد من تسجيل الخروج؟"
       description="في حال قمت بتسجيل الخروج، ستحتاج إلى إدخال بيانات تسجيل الدخول مرة أخرى للوصول إلى لوحة التحكم."
+      confirmLabel="تأكيد تسجيل الخروج"
+      onConfirm={onConfirm}
+      destructive
+      loading={isLoading}
       icon={
         <TriangleAlert
           size={22}
@@ -32,38 +36,9 @@ const LogoutModal = ({
           aria-hidden="true"
         />
       }
-      footer={
-        <div className="flex flex-wrap items-center gap-2">
-          <Button variant="Outline"
-            type="button"
-            onClick={onClose}
-            disabled={isLoading}
-          >
-            إلغاء
-          </Button>
-
-          <Button variant="Destructive"
-            type="button"
-            onClick={onConfirm}
-            disabled={isLoading}
-          >
-            {isLoading
-              ? "جارٍ تسجيل الخروج..."
-              : "تأكيد تسجيل الخروج"}
-          </Button>
-        </div>
-      }
     >
-      {error && (
-        <p
-          role="alert"
-          className="rounded-md bg-red-50 p-3
-                     text-sm text-danger"
-        >
-          {error}
-        </p>
-      )}
-    </Modal>
+      {error && <Alert tone="error" title={error} />}
+    </ConfirmationDialog>
   );
 };
 

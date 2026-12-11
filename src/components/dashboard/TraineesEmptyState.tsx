@@ -1,5 +1,5 @@
 import Button from "../common/Button";
-import { UsersRound } from "lucide-react";
+import EmptyState from "../common/EmptyState";
 
 interface TraineesEmptyStateProps {
   onAddTrainee: () => void;
@@ -8,47 +8,7 @@ interface TraineesEmptyStateProps {
 const TraineesEmptyState = ({
   onAddTrainee,
 }: TraineesEmptyStateProps) => {
-  return (
-    <section
-      aria-label="لا يوجد متدربون"
-      className="flex min-h-90 w-full
-                 flex-col items-center justify-center
-                 rounded-lg border border-border bg-surface px-4 py-10
-                 lg:min-h-107.5"
-    >
-      <div className="flex flex-col items-center text-center">
-
-        {/* Icon */}
-        <div
-          className="flex h-12 w-12 items-center
-                     justify-center rounded-lg
-                     bg-heading text-white"
-        >
-          <UsersRound size={25} aria-hidden="true" />
-        </div>
-
-        {/* Title */}
-        <h2 className="mt-5 text-xl font-extrabold text-heading">
-          لا يوجد متدربون بعد
-        </h2>
-
-        {/* Description */}
-        <p className="mt-4 text-sm font-medium text-muted">
-          أضف أول متدرب للبدء بإدارة الاشتراكات.
-        </p>
-
-        {/* Add Trainee Button */}
-        <Button variant="Primary" size="Large"
-          type="button"
-          onClick={onAddTrainee}
-          className="mt-5"
-        >
-          إضافة متدرب
-        </Button>
-
-      </div>
-    </section>
-  );
+  return <EmptyState title="لا يوجد متدربون بعد" description="أضف أول متدرب للبدء بإدارة الاشتراكات." className="min-h-90 lg:min-h-107.5" action={<Button variant="Primary" size="Large" onClick={onAddTrainee}>إضافة متدرب</Button>} />;
 };
 
 export default TraineesEmptyState;

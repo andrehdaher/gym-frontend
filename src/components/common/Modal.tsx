@@ -54,7 +54,7 @@ const Modal = ({
             rounded-xl border border-border
             bg-white p-6 text-heading
             shadow-xl backdrop:bg-black/65
-            ${size === "wide" ? "max-w-240 md:p-8" : "max-w-md"}`}
+            ${size === "wide" ? "max-w-240 md:p-8" : "max-w-[440px]"}`}
     >
       {icon && <div className="mb-4">{icon}</div>}
 

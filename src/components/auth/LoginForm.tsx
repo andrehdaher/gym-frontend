@@ -1,4 +1,5 @@
 import Button from "../common/Button";
+import Alert from "../common/Alert";
 import { useState } from "react";
 import type { FormEvent } from "react";
 
@@ -146,15 +147,7 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       </label>
 
       {/* Submit Error */}
-      {submitError && (
-        <div
-          role="alert"
-          className="rounded-md border border-red-200
-                     bg-red-50 p-3 text-sm text-danger"
-        >
-          {submitError}
-        </div>
-      )}
+      {submitError && <Alert tone="error" title={submitError} />}
 
       {/* Submit Button */}
       <Button variant="Primary" size="Large" loading={isLoading}

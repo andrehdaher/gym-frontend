@@ -1,7 +1,9 @@
 import Button from "../common/Button";
 import { useCallback, useId, useState } from "react";
 
-import { UsersRound, LoaderCircle, AlertCircle } from "lucide-react";
+import Alert from "../common/Alert";
+import EmptyState from "../common/EmptyState";
+import LoadingState from "../common/LoadingState";
 import Table, { type TableColumn, type TableSort } from "../common/Table";
 
 import TraineeActions, { TraineeActionsMenu } from "./TraineeActions";
@@ -107,51 +109,13 @@ const TraineesTable = ({
 
       {/* Loading State */}
       {isLoading ? (
-        <div
-          role="status"
-          className="flex min-h-64 flex-col
-                     items-center justify-center gap-3"
-        >
-          <LoaderCircle size={30} className="animate-spin text-primary" />
-
-          <p className="text-sm text-muted">جارٍ تحميل البيانات...</p>
-        </div>
+        <LoadingState label="جارٍ تحميل البيانات..." />
       ) : /* Error State */
       error ? (
-        <div
-          role="alert"
-          className="flex min-h-64 flex-col
-                     items-center justify-center gap-3 p-4"
-        >
-          <AlertCircle size={36} className="text-danger" />
-
-          <h3 className="font-bold text-heading">
-            حدث خطأ أثناء تحميل البيانات
-          </h3>
-
-          <p className="text-sm text-muted">{error}</p>
-
-          {onRetry && (
-            <Button variant="Primary" type="button" onClick={onRetry}>
-              إعادة المحاولة
-            </Button>
-          )}
-        </div>
+        <div className="flex min-h-64 items-center justify-center p-4"><Alert tone="error" title="حدث خطأ أثناء تحميل البيانات" description={error} action={onRetry && <Button variant="Primary" onClick={onRetry}>إعادة المحاولة</Button>} /></div>
       ) : /* Empty State */
       trainees.length === 0 ? (
-        <div
-          role="status"
-          className="flex min-h-64 flex-col
-                     items-center justify-center gap-3 p-4"
-        >
-          <UsersRound size={42} className="text-muted" />
-
-          <h3 className="font-bold text-heading">لا توجد بيانات</h3>
-
-          <p className="text-center text-sm text-muted">
-            لا يوجد متدربون مطابقون لمعايير البحث
-          </p>
-        </div>
+        <EmptyState title="لا توجد بيانات" description="لا يوجد متدربون مطابقون لمعايير البحث" className="min-h-64 border-0" />
       ) : (
         <>
           <Table

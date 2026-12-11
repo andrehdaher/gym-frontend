@@ -5,6 +5,7 @@ import type { FormEvent } from "react";
 import { UserRound, Phone, Info } from "lucide-react";
 
 import Modal from "../common/Modal";
+import Alert from "../common/Alert";
 import Input from "../common/Input";
 
 import { getSubscriptionDates } from "../../functions/trainees";
@@ -240,15 +241,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
           </label>
 
           {/* Validation Error */}
-          {error && (
-            <div
-              role="alert"
-              className="rounded-md border border-red-200
-                       bg-red-50 p-3 text-sm text-danger"
-            >
-              {error}
-            </div>
-          )}
+          {error && <Alert tone="error" title={error} />}
 
           {/* Form Actions */}
           <div className="flex flex-wrap items-center gap-3">
