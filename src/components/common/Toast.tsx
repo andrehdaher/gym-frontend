@@ -55,15 +55,20 @@ export function ToastProvider({ children }: { children: ReactNode }) {
     <ToastContext.Provider value={value}>
       {children}
       <div
-        className="pointer-events-none fixed inset-x-4 bottom-4 z-100 flex flex-col items-end gap-2"
-        aria-label="الإشعارات"
+        className="pointer-events-none fixed inset-x-4 top-4 z-100 flex flex-col items-start gap-2 sm:inset-x-auto sm:end-[45px] sm:top-[82px] sm:w-[min(480px,calc(100vw-90px))]"
+        aria-label="إشعارات النجاح"
       >
-        {items.map((item) => (
+        {items.filter((item) => item.tone === "success").map((item) => (
           <ToastMessage
             key={item.id}
             item={item}
             dismiss={() => dismissToast(item.id)}
           />
+        ))}
+      </div>
+      <div className="pointer-events-none fixed inset-x-4 bottom-4 z-100 flex flex-col items-end gap-2" aria-label="الإشعارات">
+        {items.filter((item) => item.tone !== "success").map((item) => (
+          <ToastMessage key={item.id} item={item} dismiss={() => dismissToast(item.id)} />
         ))}
       </div>
     </ToastContext.Provider>
@@ -83,14 +88,14 @@ function ToastMessage({
     return () => window.clearTimeout(timer);
   }, [item.duration, dismiss]);
   return (
-    <div className="pointer-events-auto w-full max-w-90">
+    <div className={`pointer-events-auto w-full ${item.tone === "success" ? "" : "max-w-90"}`}>
       <Alert
         tone={item.tone}
         title={item.title}
         description={item.description}
         onClose={dismiss}
-        surface="muted"
-        className="max-w-90"
+        surface={item.tone === "success" ? "default" : "muted"}
+        className={item.tone === "success" ? "min-h-[88px] max-w-none shadow-[0_4px_2px_#15151a1f]" : "max-w-90"}
       />
     </div>
   );

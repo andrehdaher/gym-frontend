@@ -7,9 +7,7 @@ const Login = () => {
   const navigate = useNavigate();
 
   const handleLogin = () => {
-    // TODO: Replace with real authentication API.
-    // Temporary navigation for UI testing only.
-
+    // Demo flow: authentication and route protection belong to the future API integration.
     navigate("/dashboard", { replace: true });
   };
 
@@ -19,7 +17,6 @@ const Login = () => {
       className="grid min-h-dvh bg-white
                  lg:grid-cols-[47%_53%]"
     >
-      {/* Right Side - Login Content */}
       <section
         className="flex min-h-dvh flex-col
                    items-center justify-center
@@ -28,8 +25,7 @@ const Login = () => {
                    lg:justify-start lg:px-0
                    lg:pt-[16vh]"
       >
-        <div className="w-full max-w-110 lg:w-[66%]">
-          {/* Welcome Header */}
+        <div className="w-full max-w-110 lg:w-[66%] lg:translate-x-6">
           <div className="text-center">
             <h1
               className="text-3xl font-extrabold
@@ -50,14 +46,12 @@ const Login = () => {
             <p className="mt-3 text-sm text-muted">يرجى إدخال معلوماتك!</p>
           </div>
 
-          {/* Login Form */}
-          <div className="mt-12 lg:mt-20">
+          <div className="mt-12 lg:mt-36">
             <LoginForm onSubmit={handleLogin} />
           </div>
         </div>
       </section>
 
-      {/* Left Side - Gym Image */}
       <LoginBanner />
     </main>
   );

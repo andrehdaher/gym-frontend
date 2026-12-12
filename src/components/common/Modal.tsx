@@ -9,7 +9,8 @@ interface ModalProps {
   icon?: ReactNode;
   children?: ReactNode;
   footer?: ReactNode;
-  size?: "default" | "wide";
+  overlay?: ReactNode;
+  size?: "package" | "default" | "wide" | "trainee" | "confirmation";
 }
 
 const Modal = ({
@@ -20,6 +21,7 @@ const Modal = ({
   icon,
   children,
   footer,
+  overlay,
   size = "default",
 }: ModalProps) => {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,29 +52,32 @@ const Modal = ({
       }}
       className={`fixed inset-0 m-auto
             w-[calc(100%-2rem)]
-            max-h-[90dvh] overflow-y-auto
-            rounded-xl border border-border
+            max-h-[90dvh] ${overlay ? "overflow-visible" : "overflow-y-auto"}
+            rounded-lg border border-border
             bg-white p-6 text-heading
             shadow-xl backdrop:bg-black/65
-            ${size === "wide" ? "max-w-240 md:p-8" : "max-w-[440px]"}`}
+            ${size === "package" ? "max-w-[630px] md:min-h-[min(642px,90dvh)] md:p-8" : size === "wide" ? "max-w-240 md:p-8" : size === "trainee" ? "max-w-[1208px] md:p-8 md:rounded-xl" : size === "confirmation" ? "max-w-[480px]" : "max-w-[440px]"}`}
     >
+      <div className={overlay ? "max-h-[calc(90dvh-3rem)] overflow-y-auto" : ""}>
       {icon && <div className="mb-4">{icon}</div>}
 
       <h2
         id={titleId}
-        className={`font-bold ${size === "wide" ? "text-2xl" : "text-lg"}`}
+        className={`font-bold ${size === "trainee" ? "text-[30px] leading-11" : size === "package" || size === "wide" || size === "confirmation" ? "text-2xl" : "text-lg"}`}
       >
         {title}
       </h2>
       {description && (
-        <p id={descriptionId} className="mt-3 text-sm leading-6 text-muted">
+        <p id={descriptionId} className={`${size === "trainee" ? "mt-2" : "mt-3"} text-sm leading-6 text-muted`}>
           {description}
         </p>
       )}
 
-      {children && <div className="mt-4">{children}</div>}
+      {children && <div className={size === "trainee" ? "mt-6" : "mt-4"}>{children}</div>}
 
-      {footer && <div className="mt-6">{footer}</div>}
+      {footer && <div className={`mt-6`}>{footer}</div>}
+      </div>
+      {overlay}
     </dialog>
   );
 };

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { ArrowDown, ArrowUp } from "lucide-react";
 import Pagination, { type PaginationProps } from "./Pagination";
+import FormChoice from "./FormChoice";
 
 export type TableCellType =
   | "text"
@@ -22,7 +23,7 @@ export interface TableColumn<T> {
 }
 
 const cellBase =
-  "box-border h-16 shrink-0 px-4 py-3 align-middle text-sm leading-5";
+  "box-border h-16 px-4 py-3 align-middle text-sm leading-5";
 const stateColors: Record<TableRowState, string> = {
   default: "bg-white text-heading",
   hover: "bg-surface-subtle text-heading",
@@ -67,13 +68,17 @@ export function TableRow({
   children,
   state = "default",
   className = "",
+  onDoubleClick,
 }: {
   children: ReactNode;
   state?: TableRowState;
   className?: string;
+  onDoubleClick?: () => void;
 }) {
   return (
-    <tr aria-selected={state === "selected"} className={className}>
+    <tr aria-selected={state === "selected"} className={className} onDoubleClick={(event) => {
+      if (!(event.target as HTMLElement).closest("button, input, a, label")) onDoubleClick?.();
+    }}>
       {children}
     </tr>
   );
@@ -101,6 +106,7 @@ export interface TableProps<T> {
   direction?: "rtl" | "ltr";
   pagination?: PaginationProps | false;
   className?: string;
+  onRowDoubleClick?: (row: T) => void;
 }
 
 export default function Table<T>({
@@ -117,6 +123,7 @@ export default function Table<T>({
   direction = "rtl",
   pagination = false,
   className = "",
+  onRowDoubleClick,
 }: TableProps<T>) {
   const selectable = Boolean(onSelectionChange);
   const enabledIds = rows.filter((row) => !isRowDisabled?.(row)).map(getRowId);
@@ -136,21 +143,17 @@ export default function Table<T>({
       <div className="min-w-0 overflow-x-auto">
         <table
           aria-label={ariaLabel}
-          className="w-full min-w-max table-auto border-collapse font-sans"
+          className="w-full min-w-[850px] table-fixed border-collapse font-sans"
         >
           <TableHeader>
             {selectable && (
-              <th scope="col" className="h-16 w-12 bg-surface px-4 text-center">
-                <input
-                  type="checkbox"
+              <th scope="col" className="h-16 w-12 bg-surface px-3 text-center">
+                <FormChoice
                   aria-label="تحديد كل الصفوف المعروضة"
                   checked={allSelected}
-                  ref={(node) => {
-                    if (node) node.indeterminate = someSelected;
-                  }}
+                  indeterminate={someSelected}
                   onChange={toggleAll}
                   disabled={enabledIds.length === 0}
-                  className="size-5 cursor-pointer rounded-sm accent-primary"
                 />
               </th>
             )}
@@ -211,7 +214,7 @@ export default function Table<T>({
                   ? "selected"
                   : "default";
               return (
-                <TableRow key={id} state={state} className="group">
+                <TableRow key={id} state={state} className="group" onDoubleClick={() => onRowDoubleClick?.(row)}>
                   {selectable && (
                     <TableCell
                       type="checkbox"
@@ -222,8 +225,7 @@ export default function Table<T>({
                           : "group-hover:bg-surface-subtle"
                       }
                     >
-                      <input
-                        type="checkbox"
+                      <FormChoice
                         aria-label={`تحديد الصف ${id}`}
                         checked={selected}
                         disabled={disabled}
@@ -234,7 +236,6 @@ export default function Table<T>({
                               : [...selectedIds, id],
                           )
                         }
-                        className="size-5 cursor-pointer rounded-sm accent-primary"
                       />
                     </TableCell>
                   )}

@@ -13,6 +13,7 @@ export interface ConfirmationDialogProps {
   destructive?: boolean;
   loading?: boolean;
   icon?: ReactNode;
+  size?: "default" | "confirmation";
   children?: ReactNode;
 }
 
@@ -28,6 +29,7 @@ export default function ConfirmationDialog({
   destructive = false,
   loading = false,
   icon,
+  size = "default",
   children,
 }: ConfirmationDialogProps) {
   return (
@@ -37,6 +39,7 @@ export default function ConfirmationDialog({
       title={title}
       description={description}
       icon={icon}
+      size={size}
       footer={
         <div className="flex flex-wrap items-center gap-2">
           <Button variant="Outline" onClick={onClose} disabled={loading}>

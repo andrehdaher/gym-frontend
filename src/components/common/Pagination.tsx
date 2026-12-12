@@ -5,6 +5,7 @@ export interface PaginationProps {
   totalItems: number;
   onPageChange: (page: number) => void;
   itemLabel?: string;
+  direction?: "rtl" | "ltr";
 }
 
 const Pagination = ({
@@ -13,6 +14,7 @@ const Pagination = ({
   totalItems,
   onPageChange,
   itemLabel = "عنصر",
+  direction,
 }: PaginationProps) => {
   const totalPages = Math.ceil(totalItems / pageSize);
 
@@ -31,6 +33,7 @@ const Pagination = ({
 
   return (
     <footer
+      dir={direction}
       className="flex flex-col gap-4
                  px-6 py-4 sm:flex-row
                  sm:items-center sm:justify-between"

@@ -1,3 +1,4 @@
+import { subscriptionPackages } from "./subscriptionPackages";
 import { CircleCheck, CreditCard, TriangleAlert } from "lucide-react";
 
 import type {
@@ -31,9 +32,7 @@ export const statusOptions: SelectOption<SubscriptionStatus>[] = [
 
 export const packageOptions: SelectOption<SubscriptionPackage>[] = [
   { label: "جميع الباقات", menuLabel: "الجميع", value: "all" },
-  { label: "باقة شهرية", value: "monthly" },
-  { label: "باقة نصف سنوية", value: "semiAnnual" },
-  { label: "باقة سنوية", value: "annual" },
+  ...Object.values(subscriptionPackages).map(plan => ({ label: plan.name, value: plan.id })),
 ];
 
 export const defaultDashboardFilters: DashboardFiltersData = {

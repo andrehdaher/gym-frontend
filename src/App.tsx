@@ -1,4 +1,5 @@
-import { BrowserRouter, Routes, Route, Navigate } from "react-router";
+import SettingsProvider from "./context/SettingsProvider";
+import { createBrowserRouter, RouterProvider, Navigate } from "react-router";
 import TraineesProvider from "./context/TraineesProvider";
 import { ToastProvider } from "./components/common/Toast";
 
@@ -7,29 +8,27 @@ import Login from "./pages/Login/Login";
 
 import { routesConfig } from "./routesConfig";
 
+const router = createBrowserRouter([
+  { path: "/login", Component: Login },
+  {
+    Component: MainLayout,
+    children: [
+      { index: true, element: <Navigate to="/dashboard" replace /> },
+      ...routesConfig.map(({ path, component }) => ({ path, Component: component })),
+      { path: "*", element: <h1>الصفحة غير موجودة</h1> },
+    ],
+  },
+]);
+
 const App = () => {
   return (
-    <TraineesProvider>
-      <ToastProvider>
-        <BrowserRouter>
-          <Routes>
-            {/* Public Routes */}
-            <Route path="/login" element={<Login />} />
-
-            {/* Dashboard Routes */}
-            <Route element={<MainLayout />}>
-              <Route index element={<Navigate to="/dashboard" replace />} />
-
-              {routesConfig.map(({ path, component: Component }) => (
-                <Route key={path} path={path} element={<Component />} />
-              ))}
-
-              <Route path="*" element={<h1>الصفحة غير موجودة</h1>} />
-            </Route>
-          </Routes>
-        </BrowserRouter>
-      </ToastProvider>
-    </TraineesProvider>
+    <SettingsProvider>
+      <TraineesProvider>
+        <ToastProvider>
+          <RouterProvider router={router} />
+        </ToastProvider>
+      </TraineesProvider>
+    </SettingsProvider>
   );
 };
 

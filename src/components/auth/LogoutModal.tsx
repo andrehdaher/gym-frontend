@@ -28,6 +28,7 @@ const LogoutModal = ({
       confirmLabel="تأكيد تسجيل الخروج"
       onConfirm={onConfirm}
       destructive
+      size="confirmation"
       loading={isLoading}
       icon={
         <TriangleAlert

@@ -1,12 +1,6 @@
 import { useId, useRef, useState } from "react";
 import type { ChangeEvent, InputHTMLAttributes, ReactNode } from "react";
-import {
-  CalendarDays,
-  Eye,
-  EyeOff,
-  Search,
-  X,
-} from "lucide-react";
+import { CalendarDays, Eye, EyeOff, Search, X } from "lucide-react";
 import CustomSelect from "./CustomSelect";
 
 export type InputKind =
@@ -63,7 +57,7 @@ export default function Input({
   required,
   disabled,
   readOnly,
-  dir = "rtl",
+  dir,
   placeholder,
   value,
   defaultValue,
@@ -94,7 +88,7 @@ export default function Input({
   const description =
     [helperText && hintId, error && errorId].filter(Boolean).join(" ") ||
     undefined;
-  const controlClass = `min-w-0 w-full rounded-md border px-3 text-sm text-heading bg-white outline-none transition-colors placeholder:text-muted
+  const controlClass = `min-w-0 w-full rounded-md border px-3 text-sm text-heading bg-surface/30 outline-none transition-colors placeholder:text-muted
     hover:border-border-strong focus:border-primary focus:ring-1 focus:ring-primary
     disabled:cursor-not-allowed disabled:bg-[#EFF0F2] disabled:text-muted
     ${error ? "border-danger focus:border-danger focus:ring-danger" : "border-border"}

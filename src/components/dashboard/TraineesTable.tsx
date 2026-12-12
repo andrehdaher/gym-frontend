@@ -35,6 +35,7 @@ interface TraineesTableProps {
   isLoading?: boolean;
   error?: string | null;
   onRetry?: () => void;
+  onRowDoubleClick?: (trainee: Trainee) => void;
 }
 
 const TraineesTable = ({
@@ -50,6 +51,7 @@ const TraineesTable = ({
   isLoading = false,
   error = null,
   onRetry,
+  onRowDoubleClick,
 }: TraineesTableProps) => {
   const [selectedIds, setSelectedIds] = useState<string[]>([]);
   const [openMenu, setOpenMenu] = useState<OpenTraineeMenu | null>(null);
@@ -73,21 +75,21 @@ const TraineesTable = ({
     {
       key: "name",
       label: "المتدرب",
-      width: "min-w-72",
+      width: "min-w-52",
       type: "avatar",
       sortable: true,
     },
-    { key: "phone", label: "الرقم", width: "w-45", sortable: true },
-    { key: "package", label: "الباقة", width: "w-45", sortable: true },
-    { key: "expiry", label: "تاريخ الانتهاء", width: "w-45", sortable: true },
+    { key: "phone", label: "الرقم", width: "min-w-32", sortable: true },
+    { key: "package", label: "الباقة", width: "min-w-28", sortable: true },
+    { key: "expiry", label: "تاريخ الانتهاء", width: "min-w-36", sortable: true },
     {
       key: "status",
       label: "الحالة",
-      width: "w-40",
+      width: "min-w-36",
       type: "status",
       sortable: true,
     },
-    { key: "actions", label: "الإجراءات", width: "w-24", type: "action" },
+    { key: "actions", label: "الإجراءات", width: "w-20", type: "action" },
   ];
 
   return (
@@ -119,6 +121,7 @@ const TraineesTable = ({
       ) : (
         <>
           <Table
+            onRowDoubleClick={onRowDoubleClick}
             ariaLabel="المتدربون والاشتراكات"
             columns={columns}
             rows={trainees}
@@ -150,7 +153,7 @@ const TraineesTable = ({
                 case "phone":
                   return <span dir="ltr">{trainee.phone}</span>;
                 case "package":
-                  return getPackageLabel(trainee.package);
+                  return trainee.purchase?.packageName ?? getPackageLabel(trainee.package);
                 case "expiry":
                   return formatExpiryDate(trainee.expiryDate);
                 case "status":

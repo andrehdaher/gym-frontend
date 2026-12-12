@@ -1,5 +1,8 @@
+import RenewSubscriptionModal from "../../components/trainees/RenewSubscriptionModal";
+import { useToast } from "../../components/common/Toast";
 import Button from "../../components/common/Button";
 import { Plus } from "lucide-react";
+import { useNavigate } from "react-router";
 
 import DashboardStats from "../../components/dashboard/DashboardStats";
 import DashboardFilters from "../../components/dashboard/DashboardFilters";
@@ -17,11 +20,12 @@ import useTrainees from "../../hooks/useTrainees";
 import type { NewTrainee } from "../../types/trainee";
 
 const Dashboard = () => {
+  const navigate = useNavigate();
   const { filters, updateFilter, resetFilters, hasActiveFilters } =
     useDashboardFilters();
   const [isAddModalOpen, setIsAddModalOpen] = useState(false);
 
-  const { trainees, addTrainee } = useTrainees();
+  const { trainees, addTrainee, renewTrainee } = useTrainees();
 
   const hasTrainees = trainees.length > 0;
 
@@ -43,12 +47,11 @@ const Dashboard = () => {
   }).format(new Date());
 
   const handleViewAccount = (trainee: Trainee) => {
-    console.log("View account:", trainee);
+    navigate(`/trainees/${trainee.id}`);
   };
 
-  const handleRenewSubscription = (trainee: Trainee) => {
-    console.log("Renew subscription:", trainee);
-  };
+  const [renewTarget, setRenewTarget] = useState<Trainee | null>(null);
+  const { showToast } = useToast();
 
   const handleAddTrainee = () => {
     setIsAddModalOpen(true);
@@ -74,11 +77,11 @@ const Dashboard = () => {
                    sm:justify-between"
       >
         <div className="space-y-1">
-          <h1 className="text-[32px] font-bold leading-tight text-heading">
+          <h1 className="text-[28px] font-medium leading-11 text-heading">
             لوحة التحكم
           </h1>
 
-          <p className="text-sm font-semibold text-muted">{currentDate}</p>
+          <p className="text-sm leading-6 text-muted">{currentDate}</p>
         </div>
 
         <Button
@@ -87,7 +90,7 @@ const Dashboard = () => {
           onClick={handleAddTrainee}
           className="w-fit"
         >
-          <Plus size={18} />
+          <Plus size={20} />
           إضافة متدرب
         </Button>
       </div>
@@ -123,11 +126,22 @@ const Dashboard = () => {
               sort={sort}
               onSortChange={changeSort}
               onViewAccount={handleViewAccount}
-              onRenewSubscription={handleRenewSubscription}
+              onRowDoubleClick={handleViewAccount}
+              onRenewSubscription={setRenewTarget}
             />
           </div>
         )}
       </div>
+      <RenewSubscriptionModal
+        trainee={renewTarget}
+        onClose={() => setRenewTarget(null)}
+        onConfirm={(plan, start, end) => {
+          if (!renewTarget) return;
+          renewTrainee(renewTarget.id, plan, start, end);
+          setRenewTarget(null);
+          showToast({ tone: "success", title: "تم تجديد الاشتراك بنجاح" });
+        }}
+      />
       <AddTraineeModal
         isOpen={isAddModalOpen}
         onClose={handleCloseAddModal}

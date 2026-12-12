@@ -10,7 +10,7 @@ const LoginBanner = () => {
         src={loginBanner}
         alt="استقبال نادي INDEX GYM"
         className="absolute inset-0 h-full w-full
-                   object-cover object-center"
+                   object-cover object-center rounded-tr-4xl"
       />
     </div>
   );

@@ -50,7 +50,11 @@ export default function Alert({
         aria-hidden="true"
       />
       <div className="min-w-0 flex-1">
-        <p className="text-sm font-bold text-heading">{title}</p>
+        <p
+          className={`text-sm text-heading ${tone === "success" ? "font-medium" : "font-bold"}`}
+        >
+          {title}
+        </p>
         {description && (
           <div className="mt-1 text-xs leading-5 text-muted">{description}</div>
         )}

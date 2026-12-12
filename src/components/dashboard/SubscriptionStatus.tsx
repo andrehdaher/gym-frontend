@@ -37,17 +37,24 @@ const statusConfig = {
   },
 };
 
-const SubscriptionStatus = ({
-  status,
-  isSelected = false,
-  traineeName,
-  isOpen,
-  menuId,
-  onClick,
-}: SubscriptionStatusProps) => {
+const badgeColors = {
+  active: "border-emerald-200 bg-emerald-100 text-emerald-800",
+  expired: "border-rust/20 bg-rust/10 text-rust",
+  expiring: "border-amber-200 bg-amber-100 text-amber-900",
+};
+
+const SubscriptionStatus = (props: SubscriptionStatusProps | { status: Trainee["status"]; badge: true }) => {
+  const { status } = props;
   const config = statusConfig[status];
 
   const Icon = config.icon;
+
+  if ("badge" in props) {
+    return <span className={`inline-flex min-h-10 items-center gap-2 rounded-full border px-3 text-xs font-extrabold ${badgeColors[status]}`}>
+      <Icon size={16} aria-hidden="true" />{config.label}
+    </span>;
+  }
+  const { isSelected, traineeName, isOpen, menuId, onClick } = props;
 
   return (
     <Button variant="Tertiary" unstyled

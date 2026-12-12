@@ -1,35 +1,28 @@
-import Button from "../common/Button";
+import useSettings from "../../hooks/useSettings";
 import { Menu, X } from "lucide-react";
+import Topbar from "../navigation/Topbar";
 
 interface HeaderProps {
   isMenuOpen: boolean;
   onToggleMenu: () => void;
+  direction?: "rtl" | "ltr";
 }
 
 const Header = ({
   isMenuOpen,
   onToggleMenu,
+  direction,
 }: HeaderProps) => {
+  const { club } = useSettings();
   return (
-    <header
-      className="flex h-18 shrink-0 items-center
-                 gap-4 border-b border-border
-                 bg-white px-4 md:px-6 xl:px-10"
-    >
-      <Button iconOnly
+    <Topbar title={club.name} direction={direction} action={<button
         type="button"
         onClick={onToggleMenu}
-        className="md:hidden"
-        icon={isMenuOpen ? <X /> : <Menu />}
+        className="rounded-md p-2 focus-visible:outline-2 focus-visible:outline-rust md:hidden"
         aria-label={isMenuOpen ? "إغلاق القائمة" : "فتح القائمة"}
         aria-expanded={isMenuOpen}
         aria-controls="mobile-navigation"
-      />
-
-      <span className="text-base font-medium">
-        نادي INDEX
-      </span>
-    </header>
+      >{isMenuOpen ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}</button>} />
   );
 };
 

@@ -19,7 +19,7 @@ export type ButtonProps = BaseButtonProps & (
   | { iconOnly?: false; icon?: never; children: ReactNode }
 );
 
-const baseClasses = "inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border border-transparent font-sans text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-rust disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-muted disabled:opacity-100";
+const baseClasses = "inline-flex max-w-full items-center justify-center gap-2 whitespace-nowrap rounded-md border font-sans text-sm font-medium leading-5 transition-colors duration-150 focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-2 focus-visible:outline-rust disabled:cursor-not-allowed disabled:bg-surface-subtle disabled:text-muted disabled:opacity-100";
 
 const sizeClasses: Record<ButtonSize, string> = {
   Small: "min-h-8 px-[11px]",
@@ -28,11 +28,11 @@ const sizeClasses: Record<ButtonSize, string> = {
 };
 
 const variantClasses: Record<ButtonVariant, string> = {
-  Primary: "bg-primary text-text-inverse hover:not-disabled:bg-primary-hover active:not-disabled:bg-secondary",
-  Secondary: "bg-bone text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
-  Tertiary: "text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
+  Primary: "border-transparent bg-primary text-text-inverse hover:not-disabled:bg-primary-hover active:not-disabled:bg-secondary",
+  Secondary: "border-transparent bg-bone text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
+  Tertiary: "border-transparent text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle",
   Outline: "border-border-strong text-secondary hover:not-disabled:bg-surface-subtle active:not-disabled:bg-surface-subtle disabled:border-border-strong",
-  Destructive: "bg-rust text-text-inverse hover:not-disabled:bg-secondary active:not-disabled:bg-secondary",
+  Destructive: "border-transparent bg-rust text-text-inverse hover:not-disabled:bg-secondary active:not-disabled:bg-secondary",
 };
 
 const iconClasses = "inline-flex size-9 shrink-0 items-center justify-center rounded-md bg-transparent p-2 transition-colors duration-150 hover:not-disabled:bg-rust hover:not-disabled:text-text-inverse active:not-disabled:bg-secondary active:not-disabled:text-text-inverse focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-0 focus-visible:outline-rust disabled:cursor-not-allowed disabled:bg-transparent disabled:text-text-disabled disabled:opacity-100";

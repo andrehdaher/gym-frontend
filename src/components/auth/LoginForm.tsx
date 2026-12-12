@@ -1,4 +1,5 @@
 import Button from "../common/Button";
+import FormChoice from "../common/FormChoice";
 import Alert from "../common/Alert";
 import { useState } from "react";
 import type { FormEvent } from "react";
@@ -125,26 +126,17 @@ const LoginForm = ({ onSubmit }: LoginFormProps) => {
       </div>
 
       {/* Remember Me */}
-      <label
-        className="flex w-fit cursor-pointer
-                   items-center gap-2
-                   text-xs text-muted"
-      >
-        <input
-          type="checkbox"
+      <FormChoice
+          label="تذكر تسجيل الدخول"
           checked={credentials.rememberMe}
           disabled={isLoading}
-          onChange={(event) =>
+          onChange={(checked) =>
             setCredentials((previous) => ({
               ...previous,
-              rememberMe: event.target.checked,
+              rememberMe: checked,
             }))
           }
-          className="h-4 w-4 accent-primary"
         />
-
-        تذكر تسجيل الدخول
-      </label>
 
       {/* Submit Error */}
       {submitError && <Alert tone="error" title={submitError} />}

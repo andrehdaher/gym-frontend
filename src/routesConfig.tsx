@@ -1,5 +1,6 @@
 import Dashboard from "./pages/Dashboard/Dashboard";
 import Trainees from "./pages/Trainees/Trainees";
+import TraineeProfile from "./pages/Trainees/TraineeProfile";
 import Settings from "./pages/Settings/Settings";
 
 export const routesConfig = [
@@ -10,6 +11,10 @@ export const routesConfig = [
   {
     path: "/trainees",
     component: Trainees,
+  },
+  {
+    path: "/trainees/:id",
+    component: TraineeProfile,
   },
   {
     path: "/settings",

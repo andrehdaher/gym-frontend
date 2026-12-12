@@ -1,4 +1,6 @@
+import { usePackageOptions } from "../../hooks/useSettings";
 import Button from "../common/Button";
+import FormChoice from "../common/FormChoice";
 import { useEffect, useId, useRef, useState } from "react";
 import type { FormEvent } from "react";
 
@@ -8,7 +10,7 @@ import Modal from "../common/Modal";
 import Alert from "../common/Alert";
 import Input from "../common/Input";
 
-import { getSubscriptionDates } from "../../functions/trainees";
+import { getSubscriptionDates, validatePersonalData } from "../../functions/trainees";
 
 import type { Trainee, NewTrainee } from "../../types/trainee";
 
@@ -19,6 +21,7 @@ interface AddTraineeModalProps {
 }
 
 const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
+  const options = usePackageOptions();
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
 
@@ -71,18 +74,10 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
 
     setError("");
 
-    if (!name.trim()) {
-      setError("يرجى إدخال الاسم الكامل");
-      return;
-    }
-
-    const normalizedPhone = phone
-      .trim()
-      .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
-      .replace(/[\s-]/g, "");
-
-    if (!/^\+?\d{7,15}$/.test(normalizedPhone)) {
-      setError("يرجى إدخال رقم جوال صحيح");
+    const { data: { phone: normalizedPhone }, nameError, phoneError } = validatePersonalData(name, phone);
+    const validationError = nameError ?? phoneError;
+    if (validationError) {
+      setError(validationError);
       return;
     }
 
@@ -134,7 +129,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
       <Modal
         isOpen={isOpen}
         onClose={pendingTrainee ? () => setPendingTrainee(null) : handleClose}
-        size="wide"
+        size="trainee"
         title="إضافة متدرب"
         description="أدخل بيانات المتدرب واختر باقة الاشتراك"
       >
@@ -142,11 +137,11 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
           onSubmit={handleSubmit}
           noValidate
           inert={pendingTrainee !== null}
-          className="mt-2 space-y-6 rounded-lg border border-border bg-surface p-4 md:p-8"
+          className="space-y-6 rounded-lg border border-border bg-white p-4 md:p-8"
         >
           {/* Trainee Information */}
           <section className="space-y-4">
-            <h3 className="text-base font-bold">معلومات المتدرب</h3>
+            <h3 className="text-lg font-medium leading-7">معلومات المتدرب</h3>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
               {/* Full Name */}
@@ -158,6 +153,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
                 autoComplete="off"
                 value={name}
                 placeholder="أدخل الاسم الكامل"
+                className="[&_label]:text-base [&_input]:border-border-strong [&_input]:bg-white"
                 leadingIcon={<UserRound size={18} />}
                 onChange={setName}
               />
@@ -172,6 +168,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
                 autoComplete="off"
                 value={phone}
                 placeholder="أدخل رقم الجوال"
+                className="[&_label]:text-base [&_input]:border-border-strong [&_input]:bg-white"
                 leadingIcon={<Phone size={18} />}
                 onChange={setPhone}
               />
@@ -180,7 +177,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
 
           {/* Subscription Information */}
           <section className="space-y-4">
-            <h3 className="text-base font-bold">معلومات الباقة</h3>
+            <h3 className="text-lg font-medium leading-7">معلومات الباقة</h3>
 
             <div className="grid grid-cols-1 gap-6 md:grid-cols-3">
               {/* Package */}
@@ -192,11 +189,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
                 required
                 value={packageType}
                 placeholder="اختر باقة الاشتراك"
-                options={[
-                  { value: "monthly", label: "باقة شهرية" },
-                  { value: "semiAnnual", label: "باقة نصف سنوية" },
-                  { value: "annual", label: "باقة سنوية" },
-                ]}
+                options={options}
                 onChange={(next) =>
                   setPackageType(next as Trainee["package"] | "")
                 }
@@ -226,19 +219,13 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
           </section>
 
           {/* Confirmation Checkbox */}
-          <label
-            className="flex w-fit cursor-pointer
-                     items-center gap-2 text-sm"
-          >
-            <input
-              type="checkbox"
+          <FormChoice
+              label="أؤكد صحة بيانات المتدرب"
+              appearance="surface"
               required
               checked={confirmed}
-              onChange={(event) => setConfirmed(event.target.checked)}
-              className="h-5 w-5 accent-primary"
+              onChange={setConfirmed}
             />
-            أؤكد صحة بيانات المتدرب
-          </label>
 
           {/* Validation Error */}
           {error && <Alert tone="error" title={error} />}
@@ -305,7 +292,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
             <div className="mt-5 flex items-center gap-2">
               <Button
                 variant="Outline"
-                size="Small"
+                size="Medium"
                 ref={cancelConfirmationRef}
                 type="button"
                 onClick={() => setPendingTrainee(null)}
@@ -314,7 +301,7 @@ const AddTraineeModal = ({ isOpen, onClose, onAdd }: AddTraineeModalProps) => {
               </Button>
               <Button
                 variant="Primary"
-                size="Small"
+                size="Medium"
                 ref={confirmButtonRef}
                 type="button"
                 onClick={handleConfirmAdd}

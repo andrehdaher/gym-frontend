@@ -1,13 +1,18 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import { Outlet, useNavigate } from "react-router";
 import { X } from "lucide-react";
 import Sidebar from "./Sidebar";
 import Header from "./Header";
 import LogoutModal from "../auth/LogoutModal";
 
-const direction: "rtl" | "ltr" = "rtl";
+function observeDirection(notify: () => void) {
+  const observer = new MutationObserver(notify);
+  observer.observe(document.documentElement, { attributeFilter: ["dir"] });
+  return () => observer.disconnect();
+}
 
 export default function MainLayout() {
+  const direction = useSyncExternalStore(observeDirection, () => document.dir === "ltr" ? "ltr" : "rtl");
   const navigate = useNavigate();
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
@@ -59,7 +64,7 @@ export default function MainLayout() {
         <Sidebar direction={direction} onLogout={() => setIsLogoutModalOpen(true)} />
       </div>
       <div className="flex min-w-0 flex-1 flex-col">
-        <Header isMenuOpen={isMenuOpen} onToggleMenu={() => setIsMenuOpen((open) => !open)} />
+        <Header direction={direction} isMenuOpen={isMenuOpen} onToggleMenu={() => setIsMenuOpen((open) => !open)} />
         <main className="min-w-0 flex-1 bg-white p-4 md:p-6 xl:p-8"><Outlet /></main>
       </div>
       {isMenuOpen && (

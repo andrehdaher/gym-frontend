@@ -4,7 +4,7 @@ import Button from "./Button";
 
 type Shared = Omit<HTMLAttributes<HTMLElement>, "title"> & {
   title: string;
-  description: string;
+  description: ReactNode;
   dir?: "rtl" | "ltr";
   /** Allow a card to fill its grid cell instead of using Figma's reference width. */
   fullWidth?: boolean;
@@ -37,7 +37,8 @@ type TextCardProps = Shared & {
 
 type InformationCardProps = Shared & {
   variant: "information";
-  badgeLabel: string;
+  badgeLabel?: string;
+  badge?: ReactNode;
   badgeIcon?: LucideIcon;
   tone?: never;
   value?: never;
@@ -122,7 +123,7 @@ const Card = (props: CardProps) => {
           >
             <Icon size={20} strokeWidth={2} aria-hidden="true" />
           </span>
-          <h3 className="min-w-0 text-sm font-medium leading-5 text-heading">
+          <h3 className="min-w-0 whitespace-nowrap text-[15px] font-medium leading-5 text-heading">
             {title}
           </h3>
         </div>
@@ -141,6 +142,7 @@ const Card = (props: CardProps) => {
   if (variant === "information") {
     const {
       badgeLabel,
+      badge,
       badgeIcon: BadgeIcon = TriangleAlert,
       ...htmlProps
     } = rest as Omit<InformationCardProps, keyof Shared | "variant">;
@@ -150,12 +152,12 @@ const Card = (props: CardProps) => {
           <h3 className="text-lg font-medium leading-7 text-heading">
             {title}
           </h3>
-          <span className="inline-flex shrink-0 items-center rounded-[30px] border-[1.856px] border-[#a7f3d0] bg-[#d1fae5] p-2 text-xs text-primary">
+          {badge ?? <span className="inline-flex shrink-0 items-center rounded-[30px] border-[1.856px] border-[#a7f3d0] bg-[#d1fae5] p-2 text-xs text-primary">
             <span className="inline-flex items-center gap-2 px-2 py-0.75">
               <BadgeIcon size={16} aria-hidden="true" />
               {badgeLabel}
             </span>
-          </span>
+          </span>}
         </div>
         <p className="text-sm leading-5 text-muted">{description}</p>
       </article>

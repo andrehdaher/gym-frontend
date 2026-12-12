@@ -1,3 +1,4 @@
+import { usePackageOptions } from "../../hooks/useSettings";
 import Button from "../common/Button";
 import { RotateCcw } from "lucide-react";
 
@@ -30,6 +31,7 @@ const DashboardFilters = ({
   onReset,
   hasActiveFilters,
 }: DashboardFiltersProps) => {
+  const plans = usePackageOptions(false);
   return (
     <section aria-label="البحث وتصفية المتدربين" className="min-w-0 space-y-3">
       <div className="grid grid-cols-2 gap-3 lg:flex lg:items-center">
@@ -58,7 +60,7 @@ const DashboardFilters = ({
         <Input
           kind="select"
           value={filters.package}
-          options={packageOptions}
+          options={[packageOptions[0], ...plans]}
           onChange={(value) =>
             onFilterChange("package", value as SubscriptionPackage)
           }

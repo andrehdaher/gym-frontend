@@ -1,3 +1,4 @@
+import { subscriptionPackages } from "../constants/subscriptionPackages";
 import type { Trainee } from "../types/trainee";
 import type { DashboardFiltersData } from "../types/filters";
 
@@ -32,6 +33,14 @@ export const getInitials = (name: string): string => {
     .join(" ");
 };
 
+export function formatPackageDate(date?: string, history = false) {
+  if (!date) return "—";
+  const month = new Intl.DateTimeFormat("ar-SY", { month: "long" }).format(new Date(`${date}T00:00:00`));
+  const parts = date.split("-");
+  const numeric = (history ? parts.reverse() : parts).join("/");
+  return `${month} ${history ? "/" : "-"} \u2066${numeric}\u2069`;
+}
+
 export const formatExpiryDate = (date: string): string => {
   return new Intl.DateTimeFormat("ar-SY", {
     year: "numeric",
@@ -42,20 +51,25 @@ export const formatExpiryDate = (date: string): string => {
 };
 
 export const getPackageLabel = (packageType: Trainee["package"]): string => {
-  const labels: Record<Trainee["package"], string> = {
-    monthly: "شهري",
-    semiAnnual: "نصف سنوي",
-    annual: "سنوي",
-  };
-
-  return labels[packageType];
+  return subscriptionPackages[packageType].name;
 };
 
 export const canRenewSubscription = (status: Trainee["status"]): boolean => {
   return status === "expired" || status === "expiring";
 };
 
-const subscriptionMonths: Record<Trainee["package"], number> = {
+export function validatePersonalData(name: string, phone: string) {
+  const normalizedPhone = phone.trim()
+    .replace(/[٠-٩]/g, (digit) => String("٠١٢٣٤٥٦٧٨٩".indexOf(digit)))
+    .replace(/[\s-]/g, "");
+  return {
+    data: { name: name.trim(), phone: normalizedPhone },
+    nameError: name.trim() ? undefined : "يرجى إدخال الاسم الكامل",
+    phoneError: /^\+?\d{7,15}$/.test(normalizedPhone) ? undefined : "يرجى إدخال رقم جوال صحيح",
+  };
+}
+
+export const subscriptionMonths: Record<Trainee["package"], number> = {
   monthly: 1,
   semiAnnual: 6,
   annual: 12,

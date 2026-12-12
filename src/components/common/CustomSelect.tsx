@@ -49,7 +49,7 @@ export default function CustomSelect({ value = "", options, onChange, ariaLabel,
   };
 
   return (
-    <div ref={rootRef} className={`relative min-w-0 ${className}`} dir="rtl">
+    <div ref={rootRef} className={`relative min-w-0 ${className}`}>
       {name && <input type="hidden" name={name} value={value} />}
       <button
         id={id}
@@ -78,7 +78,7 @@ export default function CustomSelect({ value = "", options, onChange, ariaLabel,
           id={menuId}
           role="listbox"
           aria-label={ariaLabel}
-          className="absolute top-full right-0 z-30 mt-1 min-w-full overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
+          className="absolute top-full start-0 z-30 mt-1 min-w-full overflow-hidden rounded-lg border border-border bg-white py-1 shadow-lg"
           onKeyDown={(event) => {
             if (event.key === "Escape" || event.key === "Tab") {
               setOpen(false);
@@ -107,7 +107,7 @@ export default function CustomSelect({ value = "", options, onChange, ariaLabel,
                 tabIndex={index === focusedIndex ? 0 : -1}
                 onFocus={() => setFocusedIndex(index)}
                 onClick={() => choose(option.value)}
-                className={`flex w-full items-center gap-2 whitespace-nowrap px-4 py-2.5 text-right text-sm hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none ${option.className ?? "text-heading"}`}
+                className={`flex w-full items-center gap-2 whitespace-nowrap px-4 py-2.5 text-start text-sm hover:bg-surface-subtle focus:bg-surface-subtle focus:outline-none ${option.className ?? "text-heading"}`}
               >
                 {Icon && <Icon size={18} aria-hidden="true" />}
                 <span>{option.menuLabel ?? option.label}</span>
